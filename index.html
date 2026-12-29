@@ -188,6 +188,8 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 .site a:focus-visible,.site button:focus-visible,.card :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--b)}
 .langs{position:absolute;z-index:2;right:0;top:78px;display:flex;background:var(--k)}.langs button{min-width:48px;height:44px;color:#aab2d0;font-weight:800;text-align:center}.langs button:hover{color:#fff}.langs [aria-pressed=true]{background:var(--b);color:#fff}
 #about .id h1 i{margin-left:10px}
+.site section[hidden],.foot[hidden]{display:none!important}.swapin section{animation:swapin .28s ease-out}@keyframes swapin{from{opacity:0}}@media(prefers-reduced-motion:reduce){.swapin section{animation:none}}
+#characters,#guest{min-height:calc(100vh - 72px)!important}@media(max-width:760px){#characters,#guest{min-height:calc(100vh - 110px)!important}}
 @media(max-width:760px){.nav a{font-size:12.5px!important;letter-spacing:-.02em}}
 :lang(ja){--jp:"Pretendard JP","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}:lang(ja) body,:lang(ja) body button{word-break:normal}:lang(ja) .site,:lang(ja) .card,:lang(ja) .self{--san:Pretendard,var(--jp);--ser:Pretendard,var(--jp)}
 .seab{position:fixed;z-index:3;right:0;top:26px;display:flex;align-items:center;background:var(--k);color:#fff}
@@ -209,7 +211,7 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 </style>
 <main class="site" id="site" tabindex="-1" hidden>
 <div class="band" style="top:0"></div><div class="band bot" style="bottom:0"></div>
-<nav class="nav" aria-label="메뉴"><a href="#about">HOME</a><a href="#characters">CHARACTER</a><a href="#prompts">PROMPT</a><a href="#game">GAME</a><a href="#guest">GUESTBOOK</a></nav>
+<nav class="nav" aria-label="메뉴"><a href="#about">HOME</a><a href="#characters">CHARACTER</a><a href="#prompts">PROMPT</a><a href="#game">GAME</a><a href="#guest">GUEST</a></nav>
 <div class="seab" id="sound"><button id="sea" aria-label="음악"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M-6 9q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/><path d="M-6 16q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/></svg></button><input type="range" id="vol" min="0" max="100" aria-label="음악 크기"></div>
 
 <style>

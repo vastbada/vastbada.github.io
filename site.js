@@ -46,15 +46,18 @@ $('close').onclick = () => $('card').close(); $('card').onclick = e => { if (e.t
 /* 언어 고르기. 바꾸면 새로 열린다 */
 $('langs').replaceChildren(...LANG.list.map(l => { const b = el('button', { ko: 'KR', en: 'EN', ja: 'JP' }[l]); b.lang = l; b.setAttribute('aria-pressed', l === LANG.now); b.setAttribute('aria-label', { ko: '한국어', en: 'English', ja: '日本語' }[l]); b.onclick = () => LANG.set(l); return b; }));
 const links = [...site.querySelectorAll('.nav a')], secs = links.map(a => $(a.hash.slice(1)));
-const depth = () => { const y = site.scrollTop, m = site.scrollHeight - site.clientHeight; let n = 0; secs.forEach((s, i) => { if (s.offsetTop <= y + site.clientHeight * .4) n = i; }); if (m > 0 && y > m - 4) n = secs.length - 1; links.forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
-site.addEventListener('scroll', depth, { passive: true }); addEventListener('resize', () => { if (!site.hidden) depth(); });
-const go = h => { const s = $(h.slice(1)); if (s && secs.includes(s)) s.scrollIntoView(); };
-links.concat([...site.querySelectorAll('.p1')]).forEach(a => a.onclick = e => { e.preventDefault(); SFX.play('move'); go(a.hash); try { history.replaceState(null, '', a.hash); } catch (x) {} });
-addEventListener('hashchange', () => { if (!site.hidden) go(location.hash); });
+/* 메뉴를 누르면 그 칸만 보인다. 스크롤로는 다음 칸으로 넘어가지 않는다 */
+const go = h => {
+  const n = Math.max(0, links.findIndex(a => a.isConnected && a.hash === h)), foot = site.querySelector('.foot');
+  secs.forEach((s, i) => { s.hidden = i !== n; }); links.forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  foot.hidden = !['#characters', '#guest'].includes(links[n].hash); site.scrollTop = 0;
+};
+links.concat([...site.querySelectorAll('.p1')]).forEach(a => a.onclick = e => { e.preventDefault(); SFX.play('move'); if (!$(a.hash.slice(1)).hidden) return void (site.scrollTop = 0); go(a.hash); site.classList.remove('rise'); site.classList.add('swapin'); try { history.pushState(null, '', a.hash === '#about' ? location.pathname + location.search : a.hash); } catch (x) {} });
+addEventListener('popstate', () => { if (!site.hidden) go(location.hash); });
 
 const fresh = () => { const n = GAME.count(); $('prog').textContent = n ? T('{1}명 중에 지금까지 {0}명을 만났어요.', n, PLAY.length) : ''; $('prog').hidden = !n; $('play').textContent = n ? T('이어서 하기') : T('게임 시작'); };
 let back = null;
-const SITE = window.SITE = { open: () => { site.hidden = false; SEA.at(true); fresh(); list(); if (back != null) { site.style.scrollBehavior = 'auto'; site.scrollTop = back; site.style.scrollBehavior = ''; } depth(); GAME.site(true); if (back == null && location.hash) go(location.hash); site.focus({ preventScroll: true }); } };
+const SITE = window.SITE = { open: () => { site.hidden = false; SEA.at(true); fresh(); list(); if (back == null) go(location.hash); else site.scrollTop = back; GAME.site(true); site.focus({ preventScroll: true }); } };
 $('play').onclick = () => { back = site.scrollTop; site.hidden = true; SEA.at(false); GAME.play(); };
 /* 홈 소리: 물결 단추는 끄고 켜기, 막대는 크기. 폰에서는 물결을 누르면 막대가 펼쳐진다 */
 const seaBox = $('sound'), seaBtn = $('sea'), seaVol = $('vol'), small = matchMedia('(max-width:760px)');
