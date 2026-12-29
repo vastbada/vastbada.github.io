@@ -11,7 +11,7 @@ const D = {
 "{0} 그림": ["{0} art", "{0}のイラスト"], "{0} 옷 그림": ["{0} outfit art", "{0}の衣装イラスト"], "아직 그림이 없는 캐릭터의 실루엣": ["Silhouette of a character with no art yet", "まだイラストのないキャラクターのシルエット"],
 "그림": ["Art", "イラスト"], "복사하기": ["Copy", "コピー"], "옷 복사하기": ["Copy outfit", "衣装をコピー"], "복사했어요": ["Copied!", "コピーしました"], "글을 길게 눌러 복사해 주세요": ["Press and hold the text to copy", "文字を長押ししてコピーしてください"],
 "바다(남) 프롬프트 복사하기": ["Copy the Bada (M) prompt", "バダ(男)のプロンプトをコピー"], "바다(여) 프롬프트 복사하기": ["Copy the Bada (F) prompt", "バダ(女)のプロンプトをコピー"],
-"아카이브": ["Archive", "アーカイブ"], "아카이브 열기": ["Open archive", "アーカイブを開く"],
+"아카이브": ["Archive", "アーカイブ"], "프롬프트 구경하기": ["Browse prompts", "プロンプトを見る"],
 "구름이의 모험": ["Gureumi's Adventure", "グルミの冒険"], "구름이가 되어 섬을 돌며 약점을 찾아보세요.": ["Be the little cloud, tour the islands and find everyone's soft spot.", "小さな雲になって島をめぐり、みんなの弱点を見つけよう。"],
 "게임 시작": ["Start game", "ゲームスタート"], "이어서 하기": ["Continue", "つづきから"], "지금까지 {0}명을 만났어요. 전부 {1}명이에요.": ["You've met {0} of {1} so far.", "今まで{0}人に会いました。全部で{1}人です。"],
 "검은 코트를 걸친 바다. 코트의 파란 안감이 바다가 되어 파도로 부서진다": ["Bada in a black coat whose blue lining turns into breaking waves", "黒いコートのバダ。青い裏地が海になって波と砕ける"], "검은 코트를 걸친 바다. 코트 안감이 바다가 되어 파도로 부서진다": ["Bada in a black coat whose lining turns into breaking waves", "黒いコートのバダ。裏地が海になって波と砕ける"],
