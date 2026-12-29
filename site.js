@@ -35,7 +35,11 @@ $('copy').onclick = () => copy($('cPrompt'), $('copy')); $('copyFit').onclick = 
 const row = ([k, v, cls]) => { const d = el('div'); d.append(el('dt', k), el('dd', v, cls)); return d; };
 $('sName').textContent = ME.name; $('sList').replaceChildren(...ME.about.map(row)); $('sX').href = ME.x; $('sDuck').href = ME.caveduck;
 const self1 = () => { SFX.play('pick'); $('self').showModal(); $('self').scrollTop = 0; };
-$('more').onclick = self1; site.querySelector('.hero').onclick = self1; $('home').onclick = () => { SFX.play('back'); $('self').close(); };
+$('more').onclick = self1; 
+/* 큰 그림은 손가락이 지나가므로, 그림이 있는 자리를 누르면 소개를 연다 */
+{ const box = $('about'), pic = box.querySelector('.hero'), on = e => { if (e.target.closest('a, button, .id, .rest, .langs')) return false; const r = pic.getBoundingClientRect(); return e.clientX > r.left + r.width * .3 && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
+  box.addEventListener('click', e => { if (on(e)) self1(); }); box.addEventListener('mousemove', e => { box.style.cursor = on(e) ? 'pointer' : ''; }); }
+ $('home').onclick = () => { SFX.play('back'); $('self').close(); };
 $('pM').textContent = PROMPT.bada; $('pF').textContent = PROMPT.badaf; $('self').querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy($(b.dataset.copy), b); });
 $('close').onclick = () => $('card').close(); $('card').onclick = e => { if (e.target === $('card')) $('card').close(); };
 

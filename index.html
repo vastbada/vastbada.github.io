@@ -14,7 +14,9 @@
 <style>
 @font-face{font-family:Galmuri9;src:url(Galmuri9.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri9.woff2) format("woff2");font-display:block}
 :root{color-scheme:dark;--ink:#0d1b33;--ink2:#1b3158;--edge:#a9d3ea;--text:#eaf5fb;--dim:#8fb0c9;--blue:#1c63ea;--fire:#ff9a3d}
-img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* 폰에서 꾹 눌러 그림 저장하기 막기: 손가락이 그림을 그냥 지나가게 한다. 프롬프트와 입력칸은 그대로 고를 수 있다 */
+html{-webkit-touch-callout:none}body{-webkit-user-select:none;user-select:none}img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}img{pointer-events:none!important}
+input,textarea{-webkit-user-select:text;user-select:text}pre{-webkit-touch-callout:default;-webkit-user-select:all;user-select:all}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;background:#7cc3df;color:var(--text)}
 body,button{font:20px/30px Galmuri9,"Nanum Gothic",monospace;-webkit-font-smoothing:none;word-break:keep-all}
