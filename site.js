@@ -52,7 +52,7 @@ const go = h => { const s = $(h.slice(1)); if (s && secs.includes(s)) s.scrollIn
 links.concat([...site.querySelectorAll('.p1')]).forEach(a => a.onclick = e => { e.preventDefault(); SFX.play('move'); go(a.hash); try { history.replaceState(null, '', a.hash); } catch (x) {} });
 addEventListener('hashchange', () => { if (!site.hidden) go(location.hash); });
 
-const fresh = () => { const n = GAME.count(); $('prog').textContent = n ? T('지금까지 {0}명을 만났어요. 전부 {1}명이에요.', n, PLAY.length) : ''; $('prog').hidden = !n; $('play').textContent = n ? T('이어서 하기') : T('게임 시작'); };
+const fresh = () => { const n = GAME.count(); $('prog').textContent = n ? T('{1}명 중에 지금까지 {0}명을 만났어요.', n, PLAY.length) : ''; $('prog').hidden = !n; $('play').textContent = n ? T('이어서 하기') : T('게임 시작'); };
 let back = null;
 const SITE = window.SITE = { open: () => { site.hidden = false; SEA.at(true); fresh(); list(); if (back != null) { site.style.scrollBehavior = 'auto'; site.scrollTop = back; site.style.scrollBehavior = ''; } depth(); GAME.site(true); if (back == null && location.hash) go(location.hash); site.focus({ preventScroll: true }); } };
 $('play').onclick = () => { back = site.scrollTop; site.hidden = true; SEA.at(false); GAME.play(); };

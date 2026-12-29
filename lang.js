@@ -13,7 +13,7 @@ const D = {
 "바다(남) 프롬프트 복사하기": ["Copy the Bada (M) prompt", "バダ(男)のプロンプトをコピー"], "바다(여) 프롬프트 복사하기": ["Copy the Bada (F) prompt", "バダ(女)のプロンプトをコピー"],
 "아카이브": ["Archive", "アーカイブ"], "프롬프트 구경하기": ["Browse prompts", "プロンプトを見る"],
 "구름이의 모험": ["Gureumi's Adventure", "グルミの冒険"], "구름이가 되어 섬을 돌며 약점을 찾아보세요.": ["Be the little cloud, tour the islands and find everyone's soft spot.", "小さな雲になって島をめぐり、みんなの弱点を見つけよう。"],
-"게임 시작": ["Start game", "ゲームスタート"], "이어서 하기": ["Continue", "つづきから"], "지금까지 {0}명을 만났어요. 전부 {1}명이에요.": ["You've met {0} of {1} so far.", "今まで{0}人に会いました。全部で{1}人です。"],
+"게임 시작": ["Start game", "ゲームスタート"], "이어서 하기": ["Continue", "つづきから"], "{1}명 중에 지금까지 {0}명을 만났어요.": ["You've met {0} of {1} so far.", "{1}人中、今まで{0}人に会いました。"],
 "검은 코트를 걸친 바다. 코트의 파란 안감이 바다가 되어 파도로 부서진다": ["Bada in a black coat whose blue lining turns into breaking waves", "黒いコートのバダ。青い裏地が海になって波と砕ける"], "검은 코트를 걸친 바다. 코트 안감이 바다가 되어 파도로 부서진다": ["Bada in a black coat whose lining turns into breaking waves", "黒いコートのバダ。裏地が海になって波と砕ける"],
 "펼친 책에서 물고기들이 튀어나오고, 이쪽으로 손을 내미는 바다(여)": ["Fish leap from an open book as Bada (F) reaches out", "開いた本から魚が飛び出し、こちらへ手を伸ばすバダ(女)"], "제복을 입고 오른쪽을 보는 바다(남) 우표": ["Stamp of Bada (M) in uniform, facing right", "制服姿で右を向くバダ(男)の切手"], "왕관을 쓰고 왼쪽을 보는 바다(여) 우표": ["Stamp of Bada (F) in a crown, facing left", "王冠をかぶり左を向くバダ(女)の切手"], "고양이 귀 낙서를 한 바다(여)와 강아지 귀 낙서를 한 바다(남)가 볼을 맞댄 그림": ["Bada (F) with doodled cat ears and Bada (M) with dog ears, cheek to cheek", "猫耳の落書きのバダ(女)と犬耳の落書きのバダ(男)が頬を寄せるイラスト"],
 "파란색, 바다, 하늘, 존대": ["Blue, the sea, the sky, polite speech", "青、海、空、敬語"], "겹드림, 미자, 예의 X": ["Same-F/O doubles, minors, rudeness", "同担、未成年、礼儀のない人"], "주로 CAVEDUCK": ["Mostly CAVEDUCK", "主にCAVEDUCK"], "ARCH 신드롬": ["ARCH Syndrome", "ARCHシンドローム"],
