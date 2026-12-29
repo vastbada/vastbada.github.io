@@ -33,7 +33,7 @@ const ABOUT = {
   leon:     { who: "남", line: "오른손 약지엔 반지, 왼손엔 거미. 모두 문신이다.", face: "face_leon.jpg", art: ["leon_art1.jpg"] },
   hunwi:    { who: "남", line: "사이버수사팀 순경. 귀찮은 척하면서 일은 다 해낸다.", face: "face_hunwi.jpg", art: ["hunwi_art1.jpg", "hunwi_art2.jpg"] },
   luyen:    { who: "남", line: "붉은 가닥이 섞인 긴 머리를 땋아 어깨로 넘겼다.", face: "face_luyen.jpg", art: ["luyen_art1.jpg", "luyen_art2.jpg"] },
-  nox:      { who: "남", line: "찢어진 날개를 가진 악마.", face: "face_nox.jpg", at: 100, art: ["nox_art1.jpg"] },
+  nox:      { who: "남", line: "악마. 루시엘을 보호하려다 날개가 찢어졌다.", face: "face_nox.jpg", at: 100, art: ["nox_art1.jpg"] },
   rosetta:  { who: "여", line: "검은 고양이 귀. 한쪽 눈은 파랑, 한쪽 눈은 분홍.", face: "face_rosetta.jpg", at: 0, art: ["rosetta_art1.jpg", "rosetta_art2.jpg"] },
   seogyeol: { who: "남", line: "백호 수인이자 배우. 나른하고 대답이 짧다.", face: "face_seogyeol.jpg", at: 5, art: ["seogyeol_art1.jpg", "seogyeol_art2.jpg"] },
   bada:     { who: "남", line: "이 바다의 주인. 검은 머리에 파란 브릿지, 목에 점 하나.", face: "face_bada.jpg", art: ["bada_art1.jpg"] },
