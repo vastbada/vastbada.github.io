@@ -10,7 +10,7 @@ const ME = {
   caveduck: "https://caveduck.io/ko/share/user/vast_bada?_share_hash=",
   archive: "https://vastbada.github.io/archive/",
   /* 방명록 주소. 구글에서 받은 웹 앱 주소를 따옴표 안에 붙여 넣으면 진짜로 저장돼요 */
-  guest: ""
+  guest: "https://script.google.com/macros/s/AKfycbwZzvkLG_kGUzPCBgGBEzPyR0R8y1m_Z6emxG8qRJ9Y7PzLpRTuHeybilK-KrzGjpoV/exec"
 };
 /* 캐릭터 한 줄 소개. who: 남 / 여, face: 목록에 크게 걸 정면 그림, at: 그 그림에서 보여줄 높이(0 위 ~ 100 아래), art: 같이 보여줄 원래 그림 */
 const ABOUT = {

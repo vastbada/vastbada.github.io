@@ -1,6 +1,6 @@
 /* 방명록. 글은 바다의 구글 시트에 쌓이고, 주소는 profile.js 의 ME.guest 한 줄. 비어 있으면 미리보기라 이 화면에만 남는다 */
 (() => {
-const $ = id => document.getElementById(id), box = $('guest'), list = $('gList'), form = $('gForm'), note = $('gNote'), send = $('gSend'), URL_ = ME.guest || '';
+const $ = id => document.getElementById(id), box = $('guest'), list = $('gList'), form = $('gForm'), note = $('gNote'), send = $('gSend'), URL_ = /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? ME.guest || '' : '';   /* 진짜 사이트에서만 시트와 이어진다 */
 const el = (t, txt, c) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; };
 const chars = ORDER.map(id => PLAY.find(c => c.id === id)).filter(c => c && c.fine), by = id => chars.find(c => c.id === id) || chars[0], mem = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
 /* 주소를 넣기 전에는 진짜 사이트에서 방명록을 숨긴다 */
