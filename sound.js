@@ -135,6 +135,6 @@ window.SEA = { at: v => { ashore = v; flow(); }, get on() { return level() > 0; 
 window.SFX = { kit, play: (n, x) => { if (loud() && fx && !document.hidden) fx[n](x); } };
 addEventListener('pointerdown', wake, true); addEventListener('keydown', wake, true); addEventListener('click', wake, true);
 document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-const paint = () => document.querySelectorAll('.snd').forEach(b => { b.textContent = '소리 ' + STEPS[step][1]; b.setAttribute('aria-label', '소리 크기: ' + STEPS[step][1]); });
+const paint = () => document.querySelectorAll('.snd').forEach(b => { b.textContent = T('소리 ' + STEPS[step][1]); b.setAttribute('aria-label', T('소리 크기: {0}', T('소리 ' + STEPS[step][1]))); });
 document.querySelectorAll('.snd').forEach(b => b.onclick = () => { step = (step + 1) % 4; mem('gureumi-sound', step); if (game) game.gain.setTargetAtTime(loud(), ac.currentTime, .03); paint(); tuneUp(); SFX.play('pick'); }); paint();
 }

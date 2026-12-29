@@ -183,6 +183,10 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 .btn{display:inline-block;background:var(--b);color:#fff!important;font-weight:800!important;text-decoration:none;padding:9px 22px;min-height:44px}
 .btn:hover{background:var(--k);box-shadow:inset 0 0 0 2px var(--b)}
 .site a:focus-visible,.site button:focus-visible,.card :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--b)}
+.langs{position:absolute;z-index:2;right:0;top:78px;display:flex;background:var(--k)}.langs button{min-width:48px;height:44px;color:#aab2d0;font-weight:800;text-align:center}.langs button:hover{color:#fff}.langs [aria-pressed=true]{background:var(--b);color:#fff}
+#about .id h1 i{margin-left:10px}
+@media(max-width:760px){.nav a{font-size:12.5px!important;letter-spacing:-.02em}}
+:lang(ja){--jp:"Pretendard JP","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}:lang(ja) body,:lang(ja) body button{word-break:normal}:lang(ja) .site,:lang(ja) .card,:lang(ja) .self{--san:Pretendard,var(--jp);--ser:Pretendard,var(--jp)}
 .seab{position:fixed;z-index:3;right:0;top:26px;display:flex;align-items:center;background:var(--k);color:#fff}
 .seab button{display:grid;place-items:center;width:48px;height:44px;color:inherit}.seab button:hover{background:var(--b)}
 .seab svg{overflow:hidden}.seab path{animation:tide 2.4s linear infinite}.seab path+path{animation-duration:3.4s}.off.seab{color:#8d95b5}.off path{animation:none}
@@ -196,12 +200,13 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 .nav{position:fixed;z-index:3;left:0;top:50%;transform:translateY(-50%);display:grid;gap:10px;background:var(--k);padding:16px 18px 16px 20px;min-width:112px}
 .nav a{color:#fff;font-weight:800;text-decoration:none;display:flex;align-items:center;min-height:30px}
 .nav a::before{content:"";width:0;height:10px;background:#fff;transition:width .25s,margin .25s}.nav .on::before,.nav a:hover::before{width:12px;margin-right:7px}
-@media(max-width:1380px){.site section{padding-left:130px;padding-right:44px}}
+@media(min-width:761px){.nav{padding:14px 14px;min-width:0}.nav a{font-size:14px;letter-spacing:-.01em}}
+@media(max-width:1560px){.site section{padding-left:164px;padding-right:44px}}
 @media(max-width:760px){.nav{left:0;right:0;top:auto;bottom:0;transform:none;display:flex;justify-content:space-around;gap:0;background:var(--b);padding:2px 6px;min-width:0}.nav a{min-height:48px;padding:0 8px}.nav .on::before,.nav a:hover::before{width:10px;margin-right:6px}.site section{padding:60px 20px 90px}.band.bot{display:none}}
 </style>
 <main class="site" id="site" tabindex="-1" hidden>
 <div class="band" style="top:0"></div><div class="band bot" style="bottom:0"></div>
-<nav class="nav" aria-label="메뉴"><a href="#about">HOME</a><a href="#characters">캐릭터</a><a href="#prompts">프롬프트</a><a href="#game">게임</a><a href="#guest">방명록</a></nav>
+<nav class="nav" aria-label="메뉴"><a href="#about">HOME</a><a href="#characters">CHARACTER</a><a href="#prompts">PROMPT</a><a href="#game">GAME</a><a href="#guest">GUESTBOOK</a></nav>
 <div class="seab" id="sound"><button id="sea" aria-label="음악"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M-6 9q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/><path d="M-6 16q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/></svg></button><input type="range" id="vol" min="0" max="100" aria-label="음악 크기"></div>
 
 <style>
@@ -236,6 +241,7 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 </style>
 <section id="about"><div class="ground"></div><div class="giant c" aria-hidden="true"><span>BA</span></div><div class="giant a" aria-hidden="true"><span>DA</span></div>
 <img class="hero" src="hero_bada.webp" alt="검은 코트를 걸친 바다. 코트의 파란 안감이 바다가 되어 파도로 부서진다">
+<div class="langs" id="langs" role="group" aria-label="Language"></div>
 <div class="id"><h1><span id="meName"></span><i aria-hidden="true">Vast Bada</i></h1><p id="meHello" lang="en"></p><button class="btn" id="more">바다 소개</button></div>
 <div class="rest"><a class="pill p1" href="#characters"><i class="peek" aria-hidden="true"><img src="peek1.webp" alt=""><img src="peek2.webp" alt=""><img src="peek4.webp" alt=""></i><span><b lang="en">OC Character</b></span></a>
 <a class="pill p2" id="arc0"><span><b lang="en">Prompt Archive</b></span><i class="bars"></i></a>
@@ -270,13 +276,13 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 #prompts{background:var(--k);display:grid;align-content:center}
 #prompts::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 38%,transparent 66%)}
 .page{position:absolute;left:40vw;min-width:60vw;object-fit:cover;object-position:0 0;bottom:-2px;height:calc(100% + 2px);max-width:none}
-#prompts>div{position:relative;z-index:2;max-width:min(430px,33vw)}#prompts p{margin:22px 0 30px;font-size:18px}
+#prompts>div{position:relative;z-index:2;max-width:min(430px,33vw)}#prompts ul{list-style:none;margin:24px 0 32px;padding:0;font-size:19px;font-weight:700}#prompts li{margin:5px 0}#prompts li::before{content:"✦";color:#8fa0ff;margin-right:12px}#prompts h2{line-height:1.02}
 .vast{display:inline-flex;align-items:center;gap:26px;background:var(--w);color:var(--k);text-decoration:none;padding:20px 28px;box-shadow:12px 12px 0 var(--b);transition:box-shadow .2s,transform .2s}.vast:hover{transform:translate(6px,6px);box-shadow:6px 6px 0 var(--b)}
 .vast b{display:block;letter-spacing:-.045em;font:800 30px/1.25 var(--ser)}.vast span{font-weight:800}
 @media(max-width:1100px){#prompts{align-content:end;min-height:max(100vh,760px)}#prompts::after{background:linear-gradient(transparent 38%,var(--k) 66%)}#prompts>div{max-width:560px}.page{top:0;bottom:auto;height:66vh;left:50%;translate:-37% 0}}
 @media(max-width:760px){.vast{gap:14px;padding:16px 18px}.vast b{font-size:24px}.vast .bars{width:54px}}
 </style>
-<section id="prompts"><img class="page" src="ground_book.webp" alt="펼친 책에서 물고기들이 튀어나오고, 이쪽으로 손을 내미는 바다(여)" loading="lazy"><div><h2>프롬프트<br>아카이브</h2><p>그림 프롬프트는 따로 모아뒀어요. 의상, 구도, 만화풍까지 하나씩 꺼내 쓸 수 있어요.</p><a class="vast" id="arc"><span><b>아카이브 열기</b>vastbada.github.io/archive</span><i class="bars"></i></a></div></section>
+<section id="prompts"><img class="page" src="ground_book.webp" alt="펼친 책에서 물고기들이 튀어나오고, 이쪽으로 손을 내미는 바다(여)" loading="lazy"><div><h2 lang="en">BADA<br>Prompt<br>Archive 🩵</h2><ul lang="en"><li>KR / EN / JP</li><li>Light &amp; Dark Mode</li><li>Bookmarks &amp; One-Click Copy</li></ul><a class="vast" id="arc"><span><b>아카이브 열기</b>vastbada.github.io/archive</span><i class="bars"></i></a></div></section>
 
 <style>
 #game{background:var(--w);color:var(--k)}
@@ -371,8 +377,10 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 <dialog class="card" id="card" aria-labelledby="cName"><span class="shut"><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></span><div><figure id="cPic"></figure><article><h3 id="cName"></h3><p id="cLine"></p><h4 lang="en">OC Prompt</h4><pre id="cPrompt" tabindex="0"></pre><div class="row"><button class="btn" id="copy">복사하기</button></div><div id="cFit" hidden><h4 lang="en">Outfit Prompt</h4><pre id="cFitText" tabindex="0"></pre><div class="row"><button class="btn" id="copyFit">옷 복사하기</button></div><div class="arts"></div></div><div id="cArt" hidden><h4>그림</h4><div class="arts"></div></div></article></div></dialog>
 
 <script src="guard.js"></script>
+<script src="lang.js"></script>
 <script src="data.js"></script>
 <script src="profile.js"></script>
+<script>LANG.data(WEATHER, ZONES, COMMON, CAST, ENDING, ABOUT, ME); LANG.page();</script>
 <script src="art.js"></script>
 <script src="sound.js"></script>
 <script src="game.js"></script>
