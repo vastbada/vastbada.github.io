@@ -15,7 +15,7 @@ const ME = {
 /* 캐릭터 한 줄 소개. who: 남 / 여, face: 목록에 크게 걸 정면 그림, at: 그 그림에서 보여줄 높이(0 위 ~ 100 아래), art: 같이 보여줄 원래 그림 */
 const ABOUT = {
   hajin:    { who: "남", line: "까칠하다. 애쉬블론드에 흰 브릿지, 귀에는 피어싱.", face: "face_hajin.jpg", art: ["hajin_art1.jpg", "hajin_art2.jpg"] },
-  oscar:    { who: "남", line: "처음 보는 사람한테도 아이스크림부터 권한다.", face: "face_oscar.jpg", art: ["oscar_art1.jpg", "oscar_art2.jpg"] },
+  oscar:    { who: "남", line: "부스스한 옅은 빨강 머리에 순하게 처진 하늘색 눈.", face: "face_oscar.jpg", art: ["oscar_art1.jpg", "oscar_art2.jpg"] },
   lucien:   { who: "남", line: "천사. 머리 위의 천사링이 녹아내리고 있다.", face: "face_lucien.jpg", at: 0, art: ["lucien_art1.jpg"] },
   jaehee:   { who: "남", line: "검은 쉼표 머리에 책 한 권. 영문과 복학생.", face: "face_jaehee.jpg", art: ["jaehee_art1.jpg"] },
   raya:     { who: "여", line: "등불을 들고 웃는다. 쇄골 아래에 작은 나비가 있다.", face: "face_raya.jpg", art: ["raya_art4.jpg", "raya_art1.jpg", "raya_art2.jpg"] },
