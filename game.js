@@ -170,7 +170,7 @@ $('enter').onclick = () => enter();
 const bar = () => { $('sys').hidden = false; $('sCount').textContent = champ() ? T('{0} 구름이, 만난 상대 {1}/{2}', ENDING.title, save.met.length, PLAY.length) : T('만난 상대 {0}/{1}', save.met.length, PLAY.length); };
 let sure = 0, told = 0;
 const calmDown = () => { clearTimeout(sure); sure = 0; $('reset').textContent = T('처음부터'); $('reset').classList.remove('ask'); };
-$('save').onclick = () => { save.at = at; const ok = keep(); sfx('ready'); $('save').textContent = ok ? T('저장했어요') : T('저장 안 됨'); clearTimeout(told); told = setTimeout(() => $('save').textContent = T('저장하기'), 1600); };
+$('save').onclick = () => { save.at = at; const ok = keep(); sfx('ready'); $('save').textContent = ok ? T('저장했어요') : T('저장 안 됨'); clearTimeout(told); told = setTimeout(() => $('save').textContent = T('저장'), 1600); };
 $('reset').onclick = () => { if (moving) return; if (!sure) { sfx('move'); $('reset').textContent = T('다 지울까요?'); $('reset').classList.add('ask'); sure = setTimeout(calmDown, 3000); return; } calmDown(); save = { met: [], wear: '' }; keep(); at = 'sun'; toMap(); };
 $('sys').addEventListener('click', e => { if (e.detail) e.target.blur(); });  /* 눌러도 싸움 중 엔터가 이 단추로 가지 않게 */
 
@@ -194,7 +194,7 @@ const showZone = () => {
   $('zone').hidden = false; if (st.veil !== !met(foe)) { st.veil = !met(foe); dress(); } const z = zoneOf(at), L = castOf(at), no = locked(foe), left = L.filter(c => !c.boss && !met(c)).length;
   $('cText').replaceChildren(el('small', label(foe) + (foe.boss ? T(', {0}의 대장', z.name) : '')), document.createElement('br'), met(foe) ? (foe.secret ? T('비밀: {0}', foe.secret) : T('이미 마음을 연 상대다.')) : no ? T('나머지를 다 만나야 나선다. {0}명 남았다.', left) : foe.boss && z.weather ? T('약점 셋을 순서대로 건드려야 한다. 대답을 잘 들어 보자.') : foe.id === 'bada' ? T('네 날씨를 모두 써야 이길 수 있다.') : T('누군지 아직 모른다.'));
   $('fight').disabled = no; $('fight').textContent = no ? T('아직 못 만난다') : T('다가가기');
-  $('roster').replaceChildren(...castOf(at).map(c => { const b = el('button', c.boss ? T('대장 {0}', label(c)) : label(c), c === foe ? 'sel' : ''); b.onclick = () => { sfx('move'); stand(c); showZone(); }; return b; }), Object.assign(el('button', T('지도로')), { onclick: toMap }));
+  $('roster').replaceChildren(...castOf(at).map(c => { const b = el('button', c.boss ? T('대장 {0}', label(c)) : label(c), c === foe ? 'sel' : ''); b.onclick = () => { sfx('move'); stand(c); showZone(); }; return b; }));
 };
 
 /* ── 전투 ── */
@@ -280,6 +280,7 @@ const start = async () => {
   if (save.met.length) { await wait(300); if (id !== runId) return; busy = false; return menu(); }
   await wait(2200); if (id !== runId) return; busy = false; menu(); say('', T('약점을 찾아 실드를 0으로 만들자. 용기를 누르면 더 세게 찌른다.'));
 };
+document.querySelectorAll('.tomap').forEach(b => b.onclick = () => { if (moving) return; if (feast) { feast = false; return ending(); } sfx('move'); toMap(); });
 $('fight').onclick = start; $('again').onclick = start; $('back').onclick = () => { if (feast) { feast = false; return ending(); } $('rec').hidden = true; st.fall = 0; F.boss && F.zone !== 'deep' ? toMap() : (foe = CAST.find(c => c.zone === at && !met(c) && !locked(c) && (!c.after || save.met.includes(c.after))) || foe, stand(foe), showZone()); };
 $('skip').onclick = () => { runId++; $('hud').hidden = true; st.fall = 0; rest(); showZone(); };
 addEventListener('keydown', e => {

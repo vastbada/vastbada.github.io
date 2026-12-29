@@ -54,7 +54,7 @@ window.CAST = [
     secret: "여기서 누군가를 기다리고 있다. 누구냐고 물으면 화낸다.",
     record: [["이름", "여름 하, 보배 진"], ["머리", "애쉬블론드에 흰 브릿지"], ["특징", "귀 피어싱"], ["성격", "까칠함"]] },
   { id: "oscar",    name: "오스카",   zone: "sun",  sprite: "oscar.png", fine: "oscar_fine.png", face: .56,
-    intro: "아이스크림 먹을래?", secret: "천상수.",
+    intro: "아이스크림 먹을래?", secret: "다정다감하다. 아이스크림은 늘 두 개씩 산다.",
     shot: "아이스크림 녹는다!", breakLine: "헤헤, 졌다. 아이스크림은 네가 골라.",
     point: { in: "살펴보기", name: "얼굴", weak: "얼굴", line: ["어, 왜? 뭐 묻었어?", "그, 그렇게 가까이서 보지 마..."] } },
   { id: "lucien",   name: "루시엘",   zone: "sun",  sprite: "lucien.png", fine: "lucien_fine.png", face: .68, foot: .58,
