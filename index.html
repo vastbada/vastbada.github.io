@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바다의 바다</title>
+<meta name="description" content="바다의 캐릭터 27명과 OC 프롬프트, 그리고 구름이의 모험">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="touch.png"><meta name="theme-color" content="#07080f">
+<meta property="og:type" content="website"><meta property="og:title" content="바다의 바다"><meta property="og:description" content="This is the sea where all my characters live."><meta property="og:url" content="https://vastbada.github.io/"><meta property="og:image" content="https://vastbada.github.io/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vastbada.github.io/og.jpg">
+<meta name="claude:search" content="오리지널 캐릭터를 모아둔 개인 아카이브. 검정과 흰색에 파랑 하나만 쓴 망점 포스터 스타일로 소개, 캐릭터 27명과 NovelAI 외형 프롬프트, 프롬프트 아카이브 링크, 턴제 전투 도트 게임이 차례로 나옵니다. 프롬프트는 버튼으로 복사합니다. 자캐 아카이브, 캐릭터 도감 같은 페이지입니다.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@11..96,900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
+<style>
+@font-face{font-family:Galmuri9;src:url(Galmuri9.woff2) format("woff2"),url(https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/Galmuri9.woff2) format("woff2");font-display:block}
+:root{color-scheme:dark;--ink:#0d1b33;--ink2:#1b3158;--edge:#a9d3ea;--text:#eaf5fb;--dim:#8fb0c9;--blue:#1c63ea;--fire:#ff9a3d}
+img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#7cc3df;color:var(--text)}
+body,button{font:20px/30px Galmuri9,"Nanum Gothic",monospace;-webkit-font-smoothing:none;word-break:keep-all}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus{outline:0}
+canvas{position:fixed;inset:0;image-rendering:pixelated}
+/* 도트 창: 모서리를 계단으로 깎음 */
+.box{background:var(--ink);padding:14px 16px;box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink),0 -8px var(--edge),0 8px var(--edge),-8px 0 var(--edge),8px 0 var(--edge),-4px -4px var(--edge),4px -4px var(--edge),-4px 4px var(--edge),4px 4px var(--edge)}
+.shade{text-shadow:2px 0 #0d1b33,-2px 0 #0d1b33,0 2px #0d1b33,0 -2px #0d1b33,2px 2px #0d1b33}
+</style>
+</head>
+<body>
+<style>
+.gate{position:fixed;inset:0;z-index:9;background:#07080f;color:#f4f6fc;overflow:hidden;font:500 16px/1.5 Pretendard,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:auto}
+.gate div{position:absolute;inset:0;display:grid;place-content:center;grid-auto-flow:column;font:900 30vw/.8 "Bodoni Moda",serif;color:transparent}
+.gate .line{color:#07080f;-webkit-text-stroke:4px #3a4272;paint-order:stroke fill}
+.gate .fill{background:#1a36ff url(letters.webp) center/cover;-webkit-background-clip:text;background-clip:text;clip-path:inset(100% 0 0)}
+.gate canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:auto}
+.gate p{position:absolute;left:28px;right:28px;bottom:26px;margin:0;display:flex;justify-content:space-between;align-items:end;font-weight:800}
+.gate b{font:900 64px/1 "Bodoni Moda",serif}
+.gate i{position:absolute;left:0;bottom:0;height:10px;width:0;background:#1a36ff}
+.gate.wait{cursor:pointer}.gate.wait #gText{font-size:20px;animation:blink 1.8s steps(1) infinite}.gate.wait b{display:none}.gate.wait p{justify-content:center;bottom:34px}@media(prefers-reduced-motion:reduce){.gate.wait #gText{animation:none}}
+.gate.out{clip-path:inset(0 0 100%);transition:clip-path .75s cubic-bezier(.7,0,.2,1)}
+@media(max-width:760px){.gate div{grid-auto-flow:row;font-size:58vw;line-height:.78;justify-items:center}.gate b{font-size:52px}}
+.rise .hero{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{translate:16% 0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.gate.out{transition:none}.rise *{animation:none!important}}
+</style>
+<div class="gate" id="gate" role="status" aria-label="불러오는 중"><canvas id="gSea" aria-hidden="true"></canvas><div class="line" aria-hidden="true"><span>BA</span><span>DA</span></div><div class="fill" id="fill" aria-hidden="true"><span>BA</span><span>DA</span></div><canvas id="gDrops" aria-hidden="true"></canvas><p><span id="gText">바다에 물이 차오르는 중</span><b id="gPct">0</b></p><i id="gBar"></i></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<style>
+.title{position:fixed;inset:0;display:grid;justify-items:center;align-content:end;width:100%;text-align:center;padding-bottom:90px;color:#173a62}
+.title b{font-size:20px;font-weight:400;animation:blink 1.4s steps(1) infinite}
+.title:focus-visible b{text-decoration:underline}
+@keyframes blink{60%{opacity:0}}
+.load{position:fixed;left:24px;right:24px;bottom:30px;max-width:760px;margin:auto;color:#173a62}
+.load p{display:flex;justify-content:space-between;margin:0 0 6px}
+.load i{display:block;height:20px;padding:4px;background:var(--ink)}
+.load i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--text)}
+</style>
+<button class="title" id="title" hidden><b>TOUCH THE CLOUD</b></button>
+<div class="load" id="load" role="status" hidden><p><span>불러오는 중</span><span id="pct">0%</span></p><i id="bar"></i></div>
+
+<style>
+.hud{position:fixed;inset:0;pointer-events:none}.hud button,.hud .box{pointer-events:auto}
+.foe{position:absolute;left:24px;top:20px}
+.foe strong{display:block;font-weight:400;font-size:30px;line-height:40px}
+.weak{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.weak span{height:36px;min-width:36px;padding:3px 7px;text-align:center;background:var(--ink);color:var(--dim)}
+.weak .shield{background:var(--text);color:var(--ink)}
+.weak .hit{background:var(--blue);color:#fff}
+.turn{position:absolute;right:24px;top:20px;display:flex;gap:6px}
+.turn span{background:var(--ink);padding:3px 8px;height:36px}.turn .me{background:var(--text);color:var(--ink)}
+.turn span:first-child{box-shadow:0 4px var(--fire)}
+.skip{position:absolute;right:24px;top:66px;display:flex;gap:6px}.skip button{height:36px;padding:3px 9px;background:var(--ink);color:var(--dim)}
+.skip button:hover,.skip button:focus-visible{color:var(--ink);background:var(--text)}
+.pop{position:absolute;left:0;top:0;font-size:30px;line-height:36px;white-space:nowrap;animation:pop .9s steps(9) forwards}
+.pop.big{font-size:60px;line-height:70px;color:var(--fire)}
+@keyframes pop{0%{transform:translate(-50%,10px)}25%{transform:translate(-50%,-24px)}80%{opacity:1}100%{transform:translate(-50%,-30px);opacity:0}}
+.panel{position:absolute;left:24px;right:24px;bottom:24px;height:172px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;max-width:1160px;margin:auto}
+.say{display:flex;flex-direction:column}
+.say p{margin:0;flex:1}.say small{font-size:20px;color:var(--fire)}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.pips{display:inline-flex;gap:4px;margin-left:8px;vertical-align:-1px}
+.pips i{width:12px;height:16px;background:var(--ink2)}.pips .on{background:var(--edge)}.pips.bp .on{background:#6d86a8}.pips.bp .use{background:var(--fire)}
+.cmd{overflow-y:auto;display:grid;align-content:start;padding:6px 8px}
+.cmd button{height:32px;padding:1px 8px 1px 30px;position:relative;white-space:nowrap}
+.cmd button.sel{background:var(--blue)}
+.cmd button.sel::before{content:"";position:absolute;left:10px;top:10px;width:4px;height:16px;background:var(--fire);box-shadow:4px 2px 0 0 var(--fire)}
+.cmd button u{text-decoration:none;color:var(--dim);float:right}.cmd button.sel u{color:#fff}
+.cmd.off{opacity:.45;pointer-events:none}
+@media(max-width:760px){.panel{grid-template-columns:1fr;grid-template-rows:140px 154px;height:310px;left:18px;right:18px;bottom:18px;gap:16px}.foe{left:14px;top:12px}.turn{right:14px;top:12px}.skip{right:14px;top:54px;gap:4px}.skip button{padding:3px 6px}.weak{gap:4px;max-width:212px}.weak span{height:30px;min-width:30px;padding:0 5px}.box{padding:8px 12px}.cmd{padding:4px}.stats{gap:16px}.pop.big{font-size:40px;line-height:50px}.turn span:nth-child(n+4){display:none}}
+</style>
+<div class="hud" id="hud" hidden>
+  <div class="foe shade"><strong id="foeName"></strong><div class="weak" id="weak"></div></div>
+  <div class="turn" id="turn" aria-label="행동 순서"></div>
+  <div class="skip"><button id="skip">물러나기</button></div>
+  <div id="pops"></div>
+  <div class="panel">
+    <div class="box say"><p id="msg" aria-live="polite"></p><div class="stats"><span>숨<span class="pips" id="hp"></span></span><span>용기<span class="pips bp" id="bp"></span></span></div></div>
+    <div class="box cmd" id="cmd" role="menu"></div>
+  </div>
+</div>
+
+<style>
+.ui{position:fixed;inset:0;pointer-events:none}.ui button,.ui .box{pointer-events:auto}
+.tag{position:absolute;transform:translate(-50%,0);background:var(--ink);padding:3px 10px;height:36px;white-space:nowrap}
+.tag::before{content:"";position:absolute;left:50%;bottom:100%;width:120px;height:96px;transform:translateX(-50%)}
+.tag.sel{background:var(--text);color:var(--ink)}.tag.lock{color:var(--dim)}.tag.lock.sel{color:var(--ink2)}
+.info{display:flex;flex-direction:column;align-items:flex-start}.info p{margin:0;flex:1}
+.info small{font-size:20px;color:var(--fire)}
+.go{background:var(--blue);padding:5px 18px;height:40px}.go:hover,.go:focus-visible{background:var(--text);color:var(--ink)}.go:disabled{background:var(--ink2);color:var(--dim);cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chips button{height:36px;padding:3px 9px;background:var(--ink2)}.chips button:hover{background:#28457a}.chips .sel{background:var(--text)!important;color:var(--ink)}.chips .none{opacity:.45}
+.chips img{width:18px;height:18px;image-rendering:pixelated;vertical-align:-2px;margin-right:7px}
+.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px}.links button{color:var(--dim)}.links button:hover,.links button:focus-visible{color:var(--text);text-decoration:underline}
+.panel.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.chips button:focus-visible,.tag:focus-visible{outline:4px solid var(--fire)}
+@media(max-width:760px){.panel.b{grid-template-columns:1fr;grid-template-rows:150px 128px}.cmd button{height:29px;padding-top:0}.go{height:36px;padding:3px 14px}.chips{gap:6px}.chips button{padding:3px 7px}.links{margin-top:6px}}
+</style>
+<div class="ui" id="map" hidden><div id="tags"></div>
+  <div class="panel b"><div class="box info"><p id="zText"></p><button class="go" id="enter">들어가기</button></div>
+  <div class="box"><div class="chips" id="bag" aria-label="구름이가 얻은 날씨"></div><div class="links"><button id="medal" class="medal" hidden></button></div></div></div>
+</div>
+<div class="ui" id="zone" hidden>
+  <div class="panel b"><div class="box info"><p id="cText"></p><button class="go" id="fight">다가가기</button></div>
+  <div class="box"><div class="chips" id="roster"></div></div></div>
+</div>
+
+<style>
+.rec{position:fixed;inset:0;display:grid;place-items:center end;padding:24px max(24px,calc(50vw - 560px));overflow:auto}
+.rec .box{width:min(520px,100%)}
+.rec h1{font-weight:400;font-size:30px;line-height:40px;margin:0 0 8px}
+.rec dl{margin:0}.rec dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:3px 0}
+.rec dt{color:var(--dim)}.rec dd{margin:0}
+#gain{margin:10px 0 0;color:var(--fire)}
+.rec h2{font-weight:400;font-size:20px;line-height:30px;margin:12px 0 0;color:var(--fire)}
+.rec p{margin:0 0 12px}
+.rec button{background:var(--blue);padding:7px 18px;min-height:44px}.rec button:hover,.rec button:focus-visible{background:var(--text);color:var(--ink)}
+@media(max-width:760px){.rec{place-items:end center;padding:18px}}
+</style>
+<section class="rec" id="rec" hidden><div class="box">
+  <h1 id="rName"></h1><dl id="rList"></dl>
+  <p id="gain" hidden></p><h2>비밀</h2><p id="rSecret"></p><button id="back">돌아가기</button> <button id="again">다시 하기</button>
+</div></section>
+
+<style>
+/* 모두 만났을 때의 축하 화면 */
+.fin{position:fixed;inset:0;display:grid;justify-items:center;align-content:start;padding:var(--top,30vh) 18px 0;text-align:center}
+.fin h1{font-weight:400;font-size:clamp(50px,min(9vw,10vh),90px);line-height:1.15;margin:0;color:#ffe58a;white-space:nowrap}
+.fin h1 span{display:inline-block;opacity:0;animation:pound .45s steps(7) forwards;animation-delay:calc(var(--i)*.11s + .5s)}
+@keyframes pound{0%{opacity:0;transform:translateY(-60px) scale(1.7)}60%{opacity:1;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.fin p{margin:6px 0 0}.fin>p,.plate,.fin button{opacity:0}
+.fin .on{opacity:1}
+.plate{margin:18px 0 20px;background:#ffd873;color:#3a2300;padding:10px 34px 14px;box-shadow:0 -4px #ffd873,0 4px #ffd873,-4px 0 #ffd873,4px 0 #ffd873,0 -8px #a8620c,0 8px #a8620c,-8px 0 #a8620c,8px 0 #a8620c,-4px -4px #a8620c,4px -4px #a8620c,-4px 4px #a8620c,4px 4px #a8620c}
+.plate.on{animation:stamp .4s steps(6)}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2)}70%{opacity:1;transform:scale(.94)}100%{transform:none}}
+.plate p{margin:0;line-height:28px}.plate strong{display:block;font-weight:400;font-size:40px;line-height:50px;white-space:nowrap}
+.fin button{background:var(--blue);padding:7px 22px;min-height:44px}.fin button:hover,.fin button:focus-visible{background:var(--text);color:var(--ink)}
+.weak .shield{text-shadow:none}
+.links .medal{color:#ffd873}.medal:hover,.medal:focus-visible{text-decoration:underline}
+@media(max-width:760px){.plate{margin:20px 0 22px;padding:8px 24px 10px}}
+@media(prefers-reduced-motion:reduce){.fin h1 span,.plate.on{animation:none;opacity:1}}
+</style>
+<section class="fin" id="fin" hidden><h1 id="fHead" class="shade"></h1><p id="fText" class="shade"></p><div class="plate" id="fPlate"><p id="fGot"></p><strong id="fTitle"></strong></div><button id="fBack">지도로 가기</button></section>
+
+<style>
+/* 게임 아래 메뉴: 저장, 처음부터, 소리, 나가기. 위의 상자들은 이 높이만큼 올라간다 */
+.sys{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:stretch;justify-content:flex-end;padding:4px max(24px,calc(50vw - 580px)) 0;background:var(--ink);box-shadow:0 -4px var(--edge)}
+.sys p{margin:0 auto 0 0;align-self:center;color:var(--dim)}
+.sys button{padding:0 16px;color:var(--text)}.sys button:hover,.sys button:focus-visible{background:var(--text);color:var(--ink)}
+.sys .ask{background:var(--fire)!important;color:var(--ink)!important}
+.panel{bottom:70px}.rec{bottom:46px}
+@media(max-width:760px){.panel{bottom:64px}.sys{display:grid;grid-template-columns:repeat(4,auto);justify-content:stretch;padding:4px 6px 0}.sys p{display:none}.sys button{padding:0 2px;white-space:nowrap;text-align:center}}
+</style>
+<div class="sys" id="sys" role="toolbar" aria-label="게임 메뉴" hidden><p id="sCount"></p><button id="save">저장하기</button><button id="reset">처음부터</button><button class="snd">소리 켜짐</button><button id="leave">나가기</button></div>
+
+<style>
+.site,.card{--k:#07080f;--b:#1a36ff;--w:#f4f6fc;--big:"Bodoni Moda",serif;--ser:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--san:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.site{position:fixed;inset:0;overflow-y:auto;overflow-x:clip;scroll-behavior:smooth;background:var(--k);color:var(--w)}
+.site,.site button,.card,.card button{font:500 16px/1.65 var(--san);-webkit-font-smoothing:auto}
+.site section{position:relative;min-height:100vh;overflow:hidden;padding:110px max(28px,calc(50vw - 600px)) 90px}
+.site h2{letter-spacing:-.045em;font:800 clamp(40px,6vw,76px)/1.1 var(--ser);margin:0;letter-spacing:-.03em}
+.site p{margin:0}
+.btn{display:inline-block;background:var(--b);color:#fff!important;font-weight:800!important;text-decoration:none;padding:9px 22px;min-height:44px}
+.btn:hover{background:var(--k);box-shadow:inset 0 0 0 2px var(--b)}
+.site a:focus-visible,.site button:focus-visible,.card :focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--b)}
+.seab{position:fixed;z-index:3;right:0;top:26px;display:flex;align-items:center;background:var(--k);color:#fff}
+.seab button{display:grid;place-items:center;width:48px;height:44px;color:inherit}.seab button:hover{background:var(--b)}
+.seab svg{overflow:hidden}.seab path{animation:tide 2.4s linear infinite}.seab path+path{animation-duration:3.4s}.off.seab{color:#8d95b5}.off path{animation:none}
+.seab input{appearance:none;-webkit-appearance:none;width:124px;height:44px;margin:0 18px 0 4px;background:none;cursor:pointer}
+.seab input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--b) var(--v,60%),#3a4272 0)}.seab input::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--b) var(--v,60%),#3a4272 0)}
+.seab input::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:22px;margin-top:-8px;background:#fff}.seab input::-moz-range-thumb{width:12px;height:22px;border:0;border-radius:0;background:#fff}
+.seab input:focus-visible{outline:3px solid #fff}
+@keyframes tide{to{transform:translateX(-12px)}}@media(prefers-reduced-motion:reduce){.seab path{animation:none}}
+@media(max-width:760px){.seab input{display:none}.seab.open input{display:block}}
+.band{position:fixed;z-index:4;left:0;right:0;height:10px;background:var(--b);pointer-events:none}
+.nav{position:fixed;z-index:3;left:0;top:50%;transform:translateY(-50%);display:grid;gap:10px;background:var(--k);padding:16px 18px 16px 20px;min-width:112px}
+.nav a{color:#fff;font-weight:800;text-decoration:none;display:flex;align-items:center;min-height:30px}
+.nav a::before{content:"";width:0;height:10px;background:#fff;transition:width .25s,margin .25s}.nav .on::before,.nav a:hover::before{width:12px;margin-right:7px}
+@media(max-width:1380px){.site section{padding-left:130px;padding-right:44px}}
+@media(max-width:760px){.nav{left:0;right:0;top:auto;bottom:0;transform:none;display:flex;justify-content:space-around;gap:0;background:var(--b);padding:2px 6px;min-width:0}.nav a{min-height:48px;padding:0 8px}.nav .on::before,.nav a:hover::before{width:10px;margin-right:6px}.site section{padding:60px 20px 90px}.band.bot{display:none}}
+</style>
+<main class="site" id="site" tabindex="-1" hidden>
+<div class="band" style="top:0"></div><div class="band bot" style="bottom:0"></div>
+<nav class="nav" aria-label="메뉴"><a href="#about">HOME</a><a href="#characters">캐릭터</a><a href="#prompts">프롬프트</a><a href="#game">게임</a><a href="#guest">방명록</a></nav>
+<div class="seab" id="sound"><button id="sea" aria-label="음악"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M-6 9q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/><path d="M-6 16q3-4 6 0t6 0 6 0 6 0 6 0 6 0 6 0"/></svg></button><input type="range" id="vol" min="0" max="100" aria-label="음악 크기"></div>
+
+<style>
+#about{padding:0!important;height:100vh;min-height:680px}
+.ground{position:absolute;inset:0;background:url(ground_bada.webp) 50% 30%/cover;opacity:.8}
+.giant{position:absolute;left:0;right:0;font:900 min(31vw,60vh)/.74 var(--big);color:transparent;background:url(letters.webp) center/cover;-webkit-background-clip:text;background-clip:text;white-space:nowrap;pointer-events:none}
+.giant.a{top:8vh;text-align:right;padding-right:40px}.giant.c{top:33vh;padding-left:126px}
+.giant span{display:inline-block;padding:.04em .02em .06em}
+.hero{position:absolute;left:55%;bottom:-3px;height:max(98vh,668px);max-width:none;transform:translateX(-79%)}
+.id{position:absolute;left:130px;top:9vh;width:min(330px,26vw)}
+.id h1{letter-spacing:-.045em;font:800 64px/1 var(--ser);margin:0 0 14px;display:flex;align-items:end;gap:14px;white-space:nowrap}.id h1 i{font:400 50px/.8 "Mrs Saint Delafield",cursive;color:#8fa0ff}
+.id .btn{margin-top:16px}#about .hero{cursor:pointer}.id h1::before{content:"";width:16px;height:46px;background:var(--b)}
+.fact{position:absolute;right:44px;bottom:9vh;width:min(280px,24vw);margin:0;text-align:right}
+.fact div{padding:9px 0}.fact dt{font-weight:800;color:#9dabff}.fact dd{margin:0;font-weight:800}
+.go2{display:flex;gap:8px;position:absolute;right:44px;bottom:calc(9vh - 56px);white-space:nowrap}.go2 .btn{padding:9px 18px}
+.pill{position:absolute;display:flex;align-items:center;gap:16px;height:84px;background:var(--w);color:var(--k);text-decoration:none;border-radius:42px;overflow:hidden;box-shadow:0 0 0 2px #9aa3c0;padding-right:30px;transition:transform .25s}
+.pill:hover{transform:translateX(10px)}.pill span{font-weight:800;line-height:1.3;white-space:nowrap}.pill b{display:block;letter-spacing:-.045em;font:800 24px/1.2 var(--ser)}
+.pill img{flex:none;width:136px;height:100%;object-fit:cover;object-position:50% 22%}
+.pill.p1{left:130px;top:72vh;overflow:visible}
+/* 치비들이 버튼 위로 머리를 내민다. 아래쪽은 버튼 모양대로 잘린다 */
+.peek{position:relative;flex:none;width:196px;height:120px;margin-top:-36px;clip-path:path("M0 -40H196V120H42A42 42 0 0 1 0 78Z")}
+.peek::before{content:"";position:absolute;inset:36px 0 0;background:radial-gradient(circle,#0f27c4 1.6px,transparent 2px) 0 0/8px 8px,var(--b);border-radius:42px 0 0 42px}
+.pill .peek img{position:absolute;height:auto;object-fit:fill;transition:transform .28s cubic-bezier(.3,1.6,.5,1)}
+.pill .peek img:nth-child(1){width:88px;left:4px;top:30px}.pill .peek img:nth-child(2){width:82px;left:62px;top:4px}.pill .peek img:nth-child(3){width:90px;left:112px;top:30px}
+.pill:hover .peek img,.pill:focus-visible .peek img{transform:translateY(-6px)}.peek img:nth-child(2){transition-delay:.05s!important}.peek img:nth-child(3){transition-delay:.1s!important}
+.pill.p2{right:60px;top:47vh;padding-left:30px}
+.bars{flex:none;width:92px;height:34px;background:repeating-linear-gradient(90deg,var(--k) 0 3px,transparent 3px 5px,var(--k) 5px 6px,transparent 6px 10px,var(--k) 10px 14px,transparent 14px 16px)}
+@media(max-width:1100px){#about{height:auto;min-height:0;padding:0 20px 90px!important}.ground{height:100%}.giant{--g:min(62vw,37vh);font-size:var(--g);line-height:.76}.giant.c{top:26px;padding:0 0 0 2px}.giant.a{top:calc(26px + var(--g));padding:0 6px 0 0}.hero{position:relative;left:50%;bottom:0;display:block;height:min(118vw,72vh);min-height:0;margin:44px 0 0}
+.id,.fact,.go2,.pill{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto;width:auto}.id{background:var(--k);margin:0 -20px;padding:26px 20px 0;box-shadow:0 -10px var(--b)}.rest{position:relative;background:var(--k);margin:0 -20px -90px;padding:20px 20px 110px}.fact{text-align:left;margin:20px 0}.pill{margin-top:20px;gap:12px}.pill.p1{margin-top:52px;padding-right:16px}.pill.p1 b{font-size:20px;white-space:normal}.id h1{font-size:50px}}
+@media(min-width:761px) and (max-width:1100px){.id,.rest{padding-left:150px}.pill{max-width:420px}}
+@media(max-width:760px){#about .hero{left:63%}}
+</style>
+<section id="about"><div class="ground"></div><div class="giant c" aria-hidden="true"><span>BA</span></div><div class="giant a" aria-hidden="true"><span>DA</span></div>
+<img class="hero" src="hero_bada.webp" alt="검은 코트를 걸친 바다. 코트의 파란 안감이 바다가 되어 파도로 부서진다">
+<div class="id"><h1><span id="meName"></span><i aria-hidden="true">Vast Bada</i></h1><p id="meHello" lang="en"></p><button class="btn" id="more">바다 소개</button></div>
+<div class="rest"><a class="pill p1" href="#characters"><i class="peek" aria-hidden="true"><img src="peek1.webp" alt=""><img src="peek2.webp" alt=""><img src="peek4.webp" alt=""></i><span><b lang="en">OC Character</b></span></a>
+<a class="pill p2" id="arc0"><span><b lang="en">Prompt Archive</b></span><i class="bars"></i></a>
+<dl class="fact" id="meList"></dl><div class="go2"><a class="btn" id="meX">Meet on X</a><a class="btn" id="meDuck">Meet on Caveduck</a></div></div></section>
+
+<style>
+#characters{background:var(--b)}
+#characters::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:radial-gradient(var(--k) 45%,transparent 48%) 0 0/16px 16px;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.top{position:relative;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 40px;margin-bottom:40px}.top p{max-width:26em;font-weight:800}.top h2+p{margin-top:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{color:#fff;font-weight:800;padding:8px 18px;min-height:44px;box-shadow:inset 0 0 0 2px #fff}.pick .on,.pick button:hover{background:#fff;color:var(--k)}
+.cast{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.cast button{position:relative;display:block;height:250px;background:var(--k);color:#fff;overflow:hidden;text-align:left}
+.cast button.art{grid-column:span 2;height:400px;background:var(--w);color:var(--k)}
+.cast img{position:absolute;left:50%;top:14px;max-width:none;transition:transform .3s}
+.cast .art img{height:640px}.cast .none img{height:290px;top:20px;filter:brightness(0) saturate(100%) invert(17%) sepia(98%) saturate(5200%) hue-rotate(233deg)}
+.cast b{position:absolute;left:0;bottom:0;padding:5px 14px 7px;background:var(--k);color:#fff;letter-spacing:-.045em;font:800 22px/1.3 var(--ser)}.cast .art b{background:var(--b);font-size:34px}
+.cast button:hover{background:#fff}.cast button:hover b{background:#fff;color:var(--b)}.cast .art:hover{background:var(--k)}
+.cast .art.port img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}.cast .port:hover img{transform:scale(1.04)}
+@media(max-width:1100px){.cast{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cast button{height:190px}.cast button.art{grid-column:auto;height:250px}.cast .art img{height:400px}.cast .none img{height:220px}.cast .art b{font-size:24px}.top{margin-bottom:26px}}
+
+#characters{--wh:min(54vh,540px);padding-top:calc(var(--wh) + 90px)!important}
+.walk{position:absolute;top:0;left:0;right:0;padding:34px 0 0;overflow:hidden}
+.walk div{display:flex;width:max-content;animation:walk 60s linear infinite}.walk img{display:block;height:var(--wh);width:auto}
+@keyframes walk{to{transform:translateX(-50%)}}
+@media(max-width:760px){#characters{--wh:290px;padding-top:calc(var(--wh) + 70px)!important}.walk div{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){.walk div{animation:none}}
+</style>
+<section id="characters"><div class="walk" aria-hidden="true"><div><img src="walk_cut.webp" alt=""><img src="walk_cut.webp" alt=""></div></div><div class="top"><div><h2>캐릭터</h2><p>누르면 OC 프롬프트가 나와요.</p></div><div class="pick" id="pick" role="group" aria-label="캐릭터 고르기"></div></div><div class="cast" id="cast"></div></section>
+
+<style>
+#prompts{background:var(--k);display:grid;align-content:center}
+#prompts::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--k) 38%,transparent 66%)}
+.page{position:absolute;left:40vw;min-width:60vw;object-fit:cover;object-position:0 0;bottom:-2px;height:calc(100% + 2px);max-width:none}
+#prompts>div{position:relative;z-index:2;max-width:min(430px,33vw)}#prompts p{margin:22px 0 30px;font-size:18px}
+.vast{display:inline-flex;align-items:center;gap:26px;background:var(--w);color:var(--k);text-decoration:none;padding:20px 28px;box-shadow:12px 12px 0 var(--b);transition:box-shadow .2s,transform .2s}.vast:hover{transform:translate(6px,6px);box-shadow:6px 6px 0 var(--b)}
+.vast b{display:block;letter-spacing:-.045em;font:800 30px/1.25 var(--ser)}.vast span{font-weight:800}
+@media(max-width:1100px){#prompts{align-content:end;min-height:max(100vh,760px)}#prompts::after{background:linear-gradient(transparent 38%,var(--k) 66%)}#prompts>div{max-width:560px}.page{top:0;bottom:auto;height:66vh;left:50%;translate:-37% 0}}
+@media(max-width:760px){.vast{gap:14px;padding:16px 18px}.vast b{font-size:24px}.vast .bars{width:54px}}
+</style>
+<section id="prompts"><img class="page" src="ground_book.webp" alt="펼친 책에서 물고기들이 튀어나오고, 이쪽으로 손을 내미는 바다(여)" loading="lazy"><div><h2>프롬프트<br>아카이브</h2><p>그림 프롬프트는 따로 모아뒀어요. 의상, 구도, 만화풍까지 하나씩 꺼내 쓸 수 있어요.</p><a class="vast" id="arc"><span><b>아카이브 열기</b>vastbada.github.io/archive</span><i class="bars"></i></a></div></section>
+
+<style>
+#game{background:var(--w);color:var(--k)}
+.demo{position:relative;margin:34px 0 0;overflow:hidden;height:min(50vh,430px);box-shadow:0 0 0 10px var(--k),14px 14px 0 10px var(--b)}
+.demo canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* 구름이: 왼쪽 밖에서 나와 오른쪽 밖으로 나가면 다시 왼쪽부터 */
+.demo div{--w1:230px;position:absolute;inset:0;animation:drift 15s linear -5s infinite}.demo div canvas{inset:auto;left:0;top:24%;width:var(--w1);height:auto;image-rendering:pixelated;animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(calc(var(--w1)*-1))}to{transform:translateX(100%)}}@keyframes bob{from{transform:translateY(-14%)}to{transform:translateY(22%)}}
+@media(prefers-reduced-motion:reduce){.demo div{animation:none;transform:translateX(38%)}.demo div canvas{animation:none}}
+.play{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:50px}.play p{flex:1 1 280px;font-weight:800}
+.play .btn{letter-spacing:-.045em;font:800 28px/1.3 var(--ser)!important;padding:14px 38px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;background:var(--k);color:#c3c9e0;padding:18px 28px 28px}.foot a{display:inline-flex;align-items:center;min-height:44px;color:#9dabff;font-weight:800}.foot a:hover{color:#fff}
+@media(max-width:760px){.foot{padding:14px 20px 70px}}
+@media(max-width:760px){.demo{height:240px;margin-left:10px;margin-right:22px}.demo div{--w1:140px;animation-duration:10s;animation-delay:-3s}.play .btn{width:100%;text-align:center}}
+</style>
+<section id="game"><div class="top" style="margin:0"><h2>구름이의 모험</h2><p>구름이가 되어 섬을 돌며 약점을 찾아보세요.</p></div>
+<div class="demo" aria-hidden="true"><canvas id="demo"></canvas><div id="line"></div></div>
+<div class="play"><p id="prog"></p><button class="btn" id="play">게임 시작</button></div>
+</section>
+
+<style>
+#guest{background:radial-gradient(circle,#0f27c4 2.2px,transparent 2.6px) 0 0/14px 14px,var(--b);color:#fff}
+.write{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px 26px;background:var(--k);padding:26px 28px 24px;margin:34px 0 44px}
+.write label{display:grid;gap:6px;font-weight:800}.write input:not([type=checkbox]),.write textarea{width:100%;border:0;border-radius:0;background:var(--w);color:var(--k);font:500 17px/1.6 var(--san);padding:10px 14px}
+.write textarea{height:132px;resize:vertical}.write :is(input,textarea):focus-visible{outline:3px solid var(--b);outline-offset:2px}.write ::placeholder{color:#6b7188}
+.who1{display:grid;gap:14px;align-content:start}.pickc{display:flex;gap:4px;overflow-x:auto;padding:4px 4px 10px;scrollbar-color:var(--b) transparent;scrollbar-width:thin}
+.pickc button{flex:none;width:66px;height:72px;display:grid;place-items:start center;overflow:hidden;background:#171b36}.pickc img{height:104px;width:auto;margin-top:4px}.pickc button:hover{background:#2a3160}.pickc [aria-checked=true]{background:var(--b)!important;box-shadow:inset 0 0 0 3px #fff}
+.sendc{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.sendc label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}.sendc input{width:20px;height:20px;accent-color:var(--b)}
+#gNote{flex:1 1 200px;font-weight:800;color:#aeb9ff}#gNote.bad{color:#ffb3bd}.sendc .btn{min-width:130px;text-align:center;font-size:18px}.sendc .btn:hover{box-shadow:inset 0 0 0 2px #fff}.sendc .btn:disabled{background:#3a4272;cursor:default}
+#gCount{justify-self:end;font-size:14px;color:#aab2d0;font-weight:500}.trap{position:absolute;left:-9999px}
+#gList{columns:3;column-gap:22px}#gList article{break-inside:avoid;display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:end;gap:14px;margin:0 0 22px}
+#gList article>div{position:relative;background:var(--w);color:var(--k);padding:14px 16px 16px;align-self:end;margin-bottom:26px}#gList article>div::after{content:"";position:absolute;right:-12px;bottom:16px;border:solid transparent;border-width:9px 0 9px 13px;border-left-color:var(--w)}
+#gList article>img{width:92px;height:auto;filter:drop-shadow(0 5px 0 rgba(7,8,15,.35))}.who{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px}.who b{font-weight:800;overflow-wrap:anywhere}.who time{font-size:14px;color:#5a6076}
+.say{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px!important}.re{margin-top:10px!important;padding-top:9px;border-top:2px solid var(--b);overflow-wrap:anywhere}.re b{color:var(--b)}
+#gList .lock>div{background:#c9d0ee}#gList .lock>div::after{border-left-color:#c9d0ee}#gEmpty{font-weight:800;font-size:18px}#gMore{background:var(--k);margin:8px auto 0;display:block}#gMore[hidden]{display:none}
+@media(max-width:1150px){#gList{columns:2}}
+@media(max-width:760px){#gList{columns:1}.write{grid-template-columns:minmax(0,1fr);padding:20px 16px;margin:24px 0 32px}.nav a{padding:0 5px!important;font-size:15px}.sendc .btn{width:100%}}
+</style>
+<section id="guest"><div class="top" style="margin:0"><h2>방명록</h2><p>좋아하는 캐릭터를 골라서 한마디 남겨주세요.</p></div>
+<form class="write" id="gForm" novalidate><div class="who1"><label>닉네임<input id="gName" maxlength="20" autocomplete="nickname" placeholder="뭐라고 부를까요?"></label><div><b id="gWho">누구랑 같이 남길까요?</b><div class="pickc" id="gPick" role="radiogroup" aria-labelledby="gWho"></div></div></div>
+<label>남길 말<textarea id="gText2" maxlength="300" placeholder="바다한테 하고 싶은 말"></textarea><span id="gCount" aria-hidden="true"></span></label><input class="trap" id="gTrap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="sendc"><label><input type="checkbox" id="gSecret">비밀글</label><p id="gNote" role="status"></p><button class="btn" id="gSend">남기기</button></div></form>
+<div id="gList"></div><p id="gEmpty"></p><button class="btn" id="gMore" hidden>더 보기</button></section>
+<footer class="foot"><span lang="en">© 2026 Vast Bada. All rights reserved.</span></footer>
+</main>
+
+<style>
+.self{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden auto;background:var(--w);color:var(--k);font:500 17px/1.65 var(--san)}
+.self{--k:#07080f;--b:#1a36ff;--w:#f4f6fc;--ser:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--san:var(--ser)}
+.self .btn{font:800 16px/1.6 var(--ser)}.self :focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.self header{position:relative;min-height:max(100vh,680px);overflow:hidden;border:solid var(--b);border-width:10px 0;padding:0 44px}
+.self header>b{position:absolute;right:20px;top:34px;font:900 21.6vw/.86 "Bodoni Moda",serif;color:var(--b);white-space:nowrap}
+.self header>img{position:absolute;right:0;bottom:-2px;width:min(67vw,132vh);max-width:none}
+.self .say{display:block;position:relative;width:min(400px,25vw);padding-top:15vh}
+.self h2{font:800 104px/1 var(--ser);letter-spacing:-.06em;margin:0 0 6px;display:inline-block}.self i{display:inline-block;white-space:nowrap;font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--b);margin:0 0 24px 14px}
+.self dl{margin:0 0 26px}.self dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-top:2px solid var(--k);line-height:1.5}.self dt{font-weight:800;color:var(--b)}.self dd{margin:0;font-weight:600}.self .soft{color:#6b7188;font-weight:500}
+.stay{position:sticky;top:0;height:0;z-index:3}.self .home{position:absolute;left:44px;top:24px;box-shadow:0 0 0 3px #fff}.self .home:hover{box-shadow:0 0 0 3px #fff}.self h2:focus{outline:0}
+.self h3{font:800 44px/1.12 var(--ser);letter-spacing:-.045em;margin:0}
+.stamps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:28px;align-items:start;max-width:1240px;margin:auto;padding:80px 44px 70px}
+.stamps h3{display:grid;grid-template-columns:max-content max-content;gap:0 .22em;font-size:clamp(38px,4vw,44px)}.stamps h3 span:nth-child(odd){text-align:right}
+.stamps figure{margin:0}.stamps img{display:block;width:100%;mix-blend-mode:multiply}
+.pair{display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);gap:34px;background:#000;color:#fff;border-top:10px solid var(--b);padding-right:max(44px,calc(50vw - 620px))}
+.pair>img{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 0}
+.pair>div{padding:30px 0 32px;align-self:center}.pair h4{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 22px/1.3 var(--ser);letter-spacing:-.03em;margin:18px 0 8px}
+.pair pre{margin:0;font:500 14px/1.55 var(--san);white-space:pre-wrap;overflow-wrap:anywhere;background:#161a2e;padding:14px 16px;max-height:200px;overflow:auto;user-select:all}
+.self footer{display:flex;flex-wrap:wrap;gap:10px;background:var(--b);padding:26px 44px}.self footer .btn{background:var(--k)}.self footer .btn:hover{background:#fff;color:var(--k)!important}
+@media(max-width:900px){.self header{min-height:0;padding:0 20px 34px}.self header>b{position:relative;display:block;right:0;top:0;margin:84px 0 0;font-size:30vw;text-align:center}.self header>img{position:relative;display:block;width:150vw;right:auto;left:50%;translate:-72% 0;margin-top:-16vw}.self .say{width:auto;padding-top:26px;margin:0 -20px;padding-left:20px;padding-right:20px;border-top:10px solid var(--b)}.self h2{font-size:72px}.self .home{left:20px}
+.stamps{grid-template-columns:1fr 1fr;gap:10px;padding:54px 14px 44px}.stamps h3{grid-column:1/-1;padding:0 6px 12px;font-size:44px}.pair{grid-template-columns:1fr;gap:0;padding:0}.pair>div{padding:34px 20px 44px}.self footer{padding:22px 20px}}
+</style>
+<dialog class="self" id="self" aria-labelledby="sName"><div class="stay"><button class="btn home" id="home">HOME으로</button></div><header><b aria-hidden="true">BADA</b><img src="hero_bada.webp" alt="검은 코트를 걸친 바다. 코트 안감이 바다가 되어 파도로 부서진다"><div class="say"><h2 id="sName" tabindex="-1" autofocus></h2><i aria-hidden="true">Vast Bada</i><dl id="sList"></dl></div></header>
+<section class="stamps"><h3 lang="en"><span>From</span> <span>Bada,</span> <span>To</span> <span>Bada</span></h3><figure><img src="stamp_m.jpg" alt="제복을 입고 오른쪽을 보는 바다(남) 우표" loading="lazy"></figure><figure><img src="stamp_f.jpg" alt="왕관을 쓰고 왼쪽을 보는 바다(여) 우표" loading="lazy"></figure></section>
+<section class="pair"><img src="both.jpg" alt="고양이 귀 낙서를 한 바다(여)와 강아지 귀 낙서를 한 바다(남)가 볼을 맞댄 그림" loading="lazy"><div><h3 lang="en">OC Prompt</h3><h4>바다(남)<button class="btn" data-copy="pM" aria-label="바다(남) 프롬프트 복사하기">복사하기</button></h4><pre id="pM" tabindex="0"></pre><h4>바다(여)<button class="btn" data-copy="pF" aria-label="바다(여) 프롬프트 복사하기">복사하기</button></h4><pre id="pF" tabindex="0"></pre></div></section>
+<footer><a class="btn" id="sX">Meet on X</a><a class="btn" id="sDuck">Meet on Caveduck</a></footer></dialog>
+
+<style>
+.card{border:0;padding:0;margin:auto;width:min(1060px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:var(--k);color:var(--w);box-shadow:0 -10px var(--b),0 10px var(--b);overflow:auto}
+.shut{display:block;position:sticky;top:0;height:0;z-index:3}.shut button{position:absolute;right:0;top:0;display:grid;place-items:center;width:54px;height:54px;background:var(--b);color:#fff}.shut button:hover{background:#fff;color:var(--k)}.shut button:focus-visible{outline-offset:-6px;box-shadow:none}
+.card::backdrop{background:rgba(7,8,15,.82)}
+.card>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.card figure{position:relative;margin:0;background:var(--w);min-height:560px;overflow:hidden}.card figure.none{background:var(--b)}
+.card figure img{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;height:510px;max-width:none}.card figure.none img{height:360px;bottom:-10px;filter:brightness(0)}
+.card figure img.dot{image-rendering:pixelated;height:480px}.card figure img.port{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:none}
+.card article{padding:30px 32px}.card h3{padding-right:30px;letter-spacing:-.045em;font:800 54px/1.15 var(--ser);margin:0 0 8px}.card h4{font-weight:800;font-size:16px;margin:24px 0 8px;color:#9dabff}
+.card p{margin:0}.card pre{margin:0 0 16px;font:500 15px/1.65 var(--san);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:#161a2e;padding:14px 16px;max-height:230px;overflow:auto;user-select:all}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.arts img{width:100%;display:block}.arts img:only-child{grid-column:1/-1}.arts:has(img:nth-child(2):last-child),.arts:has(img:nth-child(4):last-child){grid-template-columns:1fr 1fr}#cFit .arts{margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.btn.sub{background:none;box-shadow:inset 0 0 0 2px #fff}.btn.sub:hover{background:#fff;color:var(--k)!important}
+.swap{position:absolute;left:0;top:0;z-index:1;display:flex}.swap button{background:var(--w);color:var(--k);font-weight:800!important;padding:8px 16px;min-height:44px}.swap .on{background:var(--b);color:#fff}
+@media(max-width:760px){.card>div{grid-template-columns:1fr}.card figure{min-height:0;height:300px}.card figure img{height:270px}.card figure img.dot{height:240px;}.card figure.none img{height:250px}.card article{padding:20px}.card h3{font-size:40px}}
+@media(min-width:761px){.card figure:has(.port){position:sticky;top:0;align-self:start;height:100%;max-height:calc(100vh - 40px)}}
+@media(max-width:760px){.cast .art.port img,.card figure img.port{height:100%}.card figure:has(.port){height:min(112vw,60vh)}}
+</style>
+<dialog class="card" id="card" aria-labelledby="cName"><span class="shut"><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></span><div><figure id="cPic"></figure><article><h3 id="cName"></h3><p id="cLine"></p><h4 lang="en">OC Prompt</h4><pre id="cPrompt" tabindex="0"></pre><div class="row"><button class="btn" id="copy">복사하기</button></div><div id="cFit" hidden><h4 lang="en">Outfit Prompt</h4><pre id="cFitText" tabindex="0"></pre><div class="row"><button class="btn" id="copyFit">옷 복사하기</button></div><div class="arts"></div></div><div id="cArt" hidden><h4>그림</h4><div class="arts"></div></div></article></div></dialog>
+
+<script src="guard.js"></script>
+<script src="data.js"></script>
+<script src="profile.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+<script src="guest.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
