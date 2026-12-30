@@ -5,7 +5,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
 const cv = $('cv'), cx = cv.getContext('2d'), rnd = Math.random, sfx = (n, x) => SFX.play(n, x), WK = Object.keys(WEATHER);
-const zoneOf = id => ZONES.find(z => z.id === id), castOf = id => CAST.filter(c => c.zone === id && (!c.after || save.met.includes(c.after) || save.met.includes(c.id)));
+const zoneOf = id => ZONES.find(z => z.id === id), castOf = id => CAST.filter(c => c.zone === id && (!c.after || save.met.includes(c.after) || save.met.includes(c.id))).sort((a, b) => !!a.after - !!b.after);   /* 부대장이 대장보다 먼저 */
 
 /* 진행 저장 (이 브라우저에만) */
 let save = { met: [], wear: '' };
@@ -266,7 +266,7 @@ let feast = false;
 const win = async id => {
   sfx('down');  st.shake = 16; st.flash = 18; burst(bx, ground - 80, 46, ['#fff', '#ff9a3d', '#1c63ea', '#a9e4f2']); pop(F.id === 'bada' ? T('무장 해제') : T('마음을 열었다'), W / 2, H * .28, 'big');
   await run(320, k => st.fall = k); await wait(800); if (id !== runId) return; F.breakLine ? await say(label(F), F.breakLine) : await say('', T('이제 이름을 알 수 있다.')); await wait(1000); if (id !== runId) return;
-  runId++; const had = owned().length; const before = champ(); if (!save.met.includes(F.id)) save.met.push(F.id); feast = !before && champ(); const fresh = F.attr && owned().length > had; if (fresh) st.wear = save.wear = had === 3 ? 'rainbow' : F.attr; else rest(); keep(); bar(); record(fresh); $('back').textContent = feast ? T('다음') : T('돌아가기'); $('again').hidden = feast;
+  runId++; const had = owned().length; const before = champ(); if (!save.met.includes(F.id)) save.met.push(F.id); feast = champ() && (!before || F.id === 'bada');   /* 다시 깨도 엔딩을 볼 수 있음 */ const fresh = F.attr && owned().length > had; if (fresh) st.wear = save.wear = had === 3 ? 'rainbow' : F.attr; else rest(); keep(); bar(); record(fresh); $('back').textContent = feast ? T('다음') : T('돌아가기'); $('again').hidden = feast;
 };
 const record = fresh => {
   $('hud').hidden = true; $('rec').hidden = false; $('rName').textContent = F.name;
@@ -282,7 +282,7 @@ const start = async () => {
   await wait(2200); if (id !== runId) return; busy = false; menu(); say('', T('약점을 찾아 실드를 0으로 만들자. 용기를 누르면 더 세게 찌른다.'));
 };
 document.querySelectorAll('.tomap').forEach(b => b.onclick = () => { if (moving) return; if (feast) { feast = false; return ending(); } sfx('move'); toMap(); });
-$('fight').onclick = start; $('again').onclick = start; $('back').onclick = () => { if (feast) { feast = false; return ending(); } $('rec').hidden = true; st.fall = 0; F.boss && F.zone !== 'deep' ? toMap() : (foe = CAST.find(c => c.zone === at && !met(c) && !locked(c) && (!c.after || save.met.includes(c.after))) || foe, stand(foe), showZone()); };
+$('fight').onclick = start; $('again').onclick = start; $('back').onclick = () => { if (feast) { feast = false; return ending(); } $('rec').hidden = true; st.fall = 0; F.boss && F.zone !== 'deep' ? toMap() : (foe = CAST.find(c => c.zone === at && !met(c) && !locked(c) && (!c.after || save.met.includes(c.after))) || CAST.find(c => c.after === foe.id) || foe, stand(foe), showZone()); };
 $('skip').onclick = () => { runId++; $('hud').hidden = true; st.fall = 0; rest(); showZone(); };
 addEventListener('keydown', e => {
   if ($('hud').hidden || busy) return; const n = $('cmd').children.length;
