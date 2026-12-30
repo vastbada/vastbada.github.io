@@ -34,12 +34,12 @@ new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) load(); 
 
 const text = $('gText2'), name = $('gName'); name.value = mem('bada-nick') || ''; const count = () => $('gCount').textContent = `${text.value.length}/300`; text.oninput = () => { count(); if (note.classList.contains('bad')) say(''); }; name.oninput = () => { if (note.classList.contains('bad')) say(''); }; count();
 form.onsubmit = async e => {
-  e.preventDefault(); if (busy) return; const g = { name: name.value.trim(), text: text.value.trim(), face, secret: $('gSecret').checked, trap: $('gTrap').value };
+  e.preventDefault(); if (busy) return; const g = { name: name.value.trim(), text: text.value.trim(), face, trap: $('gTrap').value };
   if (!g.name) { say(T('닉네임을 적어주세요.'), true); return name.focus(); } if (!g.text) { say(T('남길 말을 적어주세요.'), true); return text.focus(); }
   busy = true; send.disabled = true; send.textContent = T('남기는 중'); say('');
   try {
     if (URL_) { const j = await ask({ method: 'POST', body: JSON.stringify(g) }); if (!j.ok) throw j.why || ''; }   /* 따로 정한 종류 없이 보내야 구글이 받아 준다 */
-    mem('bada-nick', g.name); all.unshift({ ...g, at: Date.now() }); text.value = ''; count(); $('gSecret').checked = false; draw(); SFX.play('ready'); say(URL_ ? T('고마워요, 잘 받았어요!') : T('미리보기라 새로고침하면 사라져요.'));
+    mem('bada-nick', g.name); all.unshift({ ...g, at: Date.now() }); text.value = ''; count(); draw(); SFX.play('ready'); say(URL_ ? T('고마워요, 잘 받았어요!') : T('미리보기라 새로고침하면 사라져요.'));
   } catch (x) { say(typeof x === 'string' && x ? T(x) : T('못 남겼어요. 잠시 뒤에 다시 해주세요.'), true); }
   busy = false; send.disabled = false; send.textContent = T('남기기');
 };
