@@ -137,9 +137,18 @@ window.CAST = [
     point: { in: "말 걸기", name: "별이 예쁘다고 한다", weak: "별", line: ["(고리가 두 배로 빨리 돈다)", "(병을 살짝 내밀어 보여 준다)"] } },
   { id: "seogyeol", name: "백서결",   zone: "", shape: "short tiger" },
 
-  { id: "bada", name: "바다(남)", zone: "deep", boss: true, sprite: "bada.png", fine: "bada_fine.png", broken: "",
-    shield: 6, needWeather: true,   /* 네 날씨를 모두 써야 이길 수 있음 */
-    intro: "...여긴 왜 내려왔어.",
+  { id: "bada", name: "바다(남)", zone: "deep", boss: true, after: "badaf", need: 2, rage: 4, sprite: "bada.png", fine: "bada_fine.png", broken: "",
+    /* 약점 일곱을 순서대로. w 는 그 차례에 불러야 하는 날씨. need 는 틀려도 안 아프려면 내야 하는 용기, rage 는 이만큼 열리면 틀릴 때 숨이 둘씩 닳음 */
+    order: [
+      { w: "sun", line: "...눈부셔. 근데 아까부터 목은 왜 봐." },
+      { in: "살펴보기", name: "목", weak: "점", line: "...점 있는 건 어떻게 알았어. 얼굴 뜨거워. 식혀 줘.", early: "뭘 봐." },
+      { w: "snow", line: "바다에도 눈이 오네. ...너도, 좋은 말 할 줄은 알아?" },
+      { in: "말 걸기", name: "칭찬한다", weak: "칭찬", line: "...그런 말 하지 마. 보지 마. 어디든 숨을래.", early: "빈말은 됐어." },
+      { w: "fog", line: "숨어도 다 보이네. ...너무 고요한데. 좀 시끄러워도 돼." },
+      { w: "bolt", line: "...깜짝 놀랐잖아. 이제 아무 말도 하지 마." },
+      { name: "가만히 있기", weak: "침묵", line: "...왜 아무 말도 안 해. 안 가고 있네.", early: "할 말 없으면 가." } ],
+    notNow: "...지금은 그거 말고.",
+    intro: "...여긴 왜 내려왔어. 어둡고 춥기만 한데.",
     secret: "사실 구름이가 올 때까지 기다렸다.",
     still: ["...", "볼일 없으면 올라가.", "숨 아깝지 않아?"],
     shot: "말 많네.",
@@ -162,10 +171,13 @@ window.CAST = [
     record: [["머리", "흑발에 푸른 브릿지"], ["눈", "가늘게 뜬 검은 눈"], ["피부", "창백한 편"], ["체형", "탄탄하게 잡힌 몸"], ["특징", "목에 있는 점"], ["성격", "쿨데레"]] },
   { id: "doah", name: "선도아", zone: "", shape: "long dress" },
   { id: "cheongun", name: "한청운", zone: "", shape: "long" },
-  { id: "badaf", name: "바다(여)", zone: "deep", after: "bada", sprite: "badaf.png", fine: "badaf_fine.png", face: 0.55, foot: 0.57,
-    intro: "여기까지 왔네? 귀엽다.", secret: "진주는 처음부터 구름이한테 주려던 거였다.",
-    shot: "아쉽다~ 땡.", breakLine: "아, 졌다. 진주는 네 거야.",
-    point: { in: "살펴보기", name: "진주", weak: "진주", line: ["음~ 갖고 싶어? 뭐 해줄 건데?", "눈을 못 떼네. 진주 말고 나도 좀 봐."] } }
+  { id: "badaf", name: "바다(여)", zone: "deep", sub: true, need: 2, sprite: "badaf.png", fine: "badaf_fine.png", face: 0.55, foot: 0.57,
+    intro: "여기까지 왔네? 귀엽다. 놀리면 빨개지려나?", secret: "진주는 처음부터 구름이한테 주려던 거였다.",
+    shot: "아쉽다~ 땡.", breakLine: "아, 졌다. 진주는 네 거야. 안쪽에 걔도 있어.",
+    order: [
+      { in: "말 걸기", name: "맞받아 놀린다", weak: "장난", line: "푸흐, 제법인데? 근데 너, 자꾸 반짝이는 것만 보더라.", early: "" },
+      { in: "살펴보기", name: "진주", weak: "진주", line: "눈을 못 떼네. 갖고 싶으면 손부터 줘 봐.", early: "벌써 탐내는 거야? 재미없게." },
+      { in: "건드리기", name: "손을 내민다", weak: "손", line: "...진짜 내미네. 손 되게 폭신하다.", early: "어딜 잡으려고~" } ] }
 ];
 
 /* 게임에 나오는 캐릭터. zone 을 "" 로 비우면 캐릭터 목록에만 남고 게임에서는 빠짐 */

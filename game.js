@@ -5,7 +5,7 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
 const cv = $('cv'), cx = cv.getContext('2d'), rnd = Math.random, sfx = (n, x) => SFX.play(n, x), WK = Object.keys(WEATHER);
-const zoneOf = id => ZONES.find(z => z.id === id), castOf = id => CAST.filter(c => c.zone === id && (!c.after || save.met.includes(c.after)));
+const zoneOf = id => ZONES.find(z => z.id === id), castOf = id => CAST.filter(c => c.zone === id && (!c.after || save.met.includes(c.after) || save.met.includes(c.id)));
 
 /* 진행 저장 (이 브라우저에만) */
 let save = { met: [], wear: '' };
@@ -192,9 +192,9 @@ const enter = async () => {
 const label = c => save.met.includes(c.id) ? c.name : '???';
 const showZone = () => {
   $('zone').hidden = false; if (st.veil !== !met(foe)) { st.veil = !met(foe); dress(); } const z = zoneOf(at), L = castOf(at), no = locked(foe), left = L.filter(c => !c.boss && !met(c)).length;
-  $('cText').replaceChildren(el('small', label(foe) + (foe.boss ? T(', {0}의 대장', z.name) : '')), document.createElement('br'), met(foe) ? (foe.secret ? T('비밀: {0}', foe.secret) : T('이미 마음을 연 상대다.')) : no ? T('나머지를 다 만나야 나선다. {0}명 남았다.', left) : foe.boss && z.weather ? T('약점 셋을 순서대로 건드려야 한다. 대답을 잘 들어 보자.') : foe.id === 'bada' ? T('네 날씨를 모두 써야 이길 수 있다.') : T('누군지 아직 모른다.'));
+  $('cText').replaceChildren(el('small', label(foe) + (foe.boss ? T(', {0}의 대장', z.name) : foe.sub ? T(', {0}의 부대장', z.name) : '')), document.createElement('br'), met(foe) ? (foe.secret ? T('비밀: {0}', foe.secret) : T('이미 마음을 연 상대다.')) : no ? T('나머지를 다 만나야 나선다. {0}명 남았다.', left) : foe.boss && z.weather ? T('약점 셋을 순서대로 건드려야 한다. 대답을 잘 들어 보자.') : foe.sub ? T('약점 셋을 순서대로. 용기는 둘 이상 내야 막아 준다.') : foe.boss ? T('약점 일곱을 순서대로. 날씨도 네 번 다 써야 한다.') : T('누군지 아직 모른다.'));
   $('fight').disabled = no; $('fight').textContent = no ? T('아직 못 만난다') : T('다가가기');
-  $('roster').replaceChildren(...castOf(at).map(c => { const b = el('button', c.boss ? T('대장 {0}', label(c)) : label(c), c === foe ? 'sel' : ''); b.onclick = () => { sfx('move'); stand(c); showZone(); }; return b; }));
+  $('roster').replaceChildren(...castOf(at).map(c => { const b = el('button', c.boss ? T('대장 {0}', label(c)) : c.sub ? T('부대장 {0}', label(c)) : label(c), c === foe ? 'sel' : ''); b.onclick = () => { sfx('move'); stand(c); showZone(); }; return b; }));
 };
 
 /* ── 전투 ── */
@@ -202,24 +202,25 @@ let F, shield, hp, bp, use, found, usedW, open, sel, busy, turnNo, runId = 0, sa
 const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 99991, 7);
 /* 대장: 약점 셋을 차례대로. 공통 행동(또는 자기 행동) 사이에 끼워 넣고, 같은 이름이면 바꿔 넣는다 */
 const ordered = c => {
-  const O = c.order.map((o, i) => ({ ...o, step: i })), M = (c.menu || COMMON).map(m => m.items ? { name: m.name, items: m.items.map(i => ({ name: i.name, line: i.line })) } : { name: m.name, line: m.line });
-  for (const o of O) { const L = o.in ? M.find(m => m.name === o.in).items : M, k = L.findIndex(m => m.name === o.name); k >= 0 ? L[k] = o : L.splice(o.in ? 1 + o.step % 2 : L.length, 0, o); }
+  const O = c.order.map((o, i) => ({ ...o, step: i, weak: o.w ? WEATHER[o.w].name : o.weak })), M = (c.menu || COMMON).map(m => m.items ? { name: m.name, items: m.items.map(i => ({ name: i.name, line: i.line })) } : { name: m.name, line: m.line });
+  for (const o of O) if (!o.w) { const L = o.in ? M.find(m => m.name === o.in).items : M, k = L.findIndex(m => m.name === o.name); k >= 0 ? L[k] = o : L.splice(o.in ? 1 + o.step % 2 : L.length, 0, o); }
   return { ...c, attr: zoneOf(c.zone).weather, shield: O.length, still: c.still || null, menu: M, order: O };
 };
 const build = c => {
   if (c.order) return ordered(c);
-  if (c.menu) return { still: ['...'], ...c, attr: c.needWeather ? '' : zoneOf(c.zone).weather };
+  if (c.menu) return { still: ['...'], ...c, attr: zoneOf(c.zone).weather };
   if (c.point) { const P = c.point; return { ...c, attr: zoneOf(c.zone).weather, shield: c.shield || 2, still: c.still || null, menu: COMMON.map(m => !m.items ? { name: m.name } : { name: m.name, items: m.name === P.in ? [...m.items.filter(i => i.name !== P.name).slice(0, 1).map(i => ({ name: i.name })), P, ...m.items.filter(i => i.name !== P.name).slice(1).map(i => ({ name: i.name }))] : m.items.map(i => ({ name: i.name })) }) }; }
   const all = COMMON.flatMap(m => m.items || [m]), n = c.boss ? 3 : 2, h = hash(c.id), step = [2, 4, 5, 7][h % 4], ids = Array.from({ length: n }, (_, i) => (h + i * step) % all.length);
   const mk = i => ({ name: i.name, weak: ids.includes(all.indexOf(i)) ? i.key || i.name : '' });
   return { ...c, attr: zoneOf(c.zone).weather, shield: n, still: null, menu: COMMON.map(m => m.items ? { name: m.name, items: m.items.map(mk) } : mk(m)) };
 };
+const need = () => F.need || 1;   /* 틀려도 숨이 안 닳으려면 내야 하는 용기 */
 const stepNow = () => F.order.length - shield;
-const weakList = () => F.order ? F.order.map(o => o.weak) : F.menu.flatMap(m => m.items ? m.items.map(i => i.weak) : [m.weak]).filter(Boolean).concat(F.needWeather ? WK.map(w => WEATHER[w].name) : []);
+const weakList = () => F.order ? F.order.map(o => o.weak) : F.menu.flatMap(m => m.items ? m.items.map(i => i.weak) : [m.weak]).filter(Boolean);
 const pips = (id, n, max, u = 0) => $(id).replaceChildren(...Array.from({ length: max }, (_, i) => el('i', null, i < n ? (i >= n - u ? 'use' : 'on') : '')));
 const draw = () => {
   $('foeName').textContent = label(F) + (F.attr ? ` (${WEATHER[F.attr].name})` : '');
-  $('weak').replaceChildren(Object.assign(el('span', T('실드 {0}', shield), 'shield'), { title: T('남은 실드') }), ...weakList().map((w, i) => el('span', (i ? '' : T('약점 ')) + (F.order ? i + 1 + ' ' : '') + (found.has(w) ? w : '?'), found.has(w) ? 'hit' : '')));
+  $('weak').replaceChildren(Object.assign(el('span', T('실드 {0}', shield), 'shield'), { title: T('남은 실드') }), ...weakList().map((w, i) => el('span', (i ? '' : T('약점 ')) + (F.order ? i + 1 : '') + (F.order && F.order.length > 3 && innerWidth <= 760 ? '' : (F.order ? ' ' : '') + (found.has(w) ? w : '?')), found.has(w) ? 'hit' : '')));
   pips('hp', hp, 6); pips('bp', bp, 5, use);
   $('turn').replaceChildren(...Array.from({ length: 6 }, (_, i) => { const me = (i + turnNo) % 2 === 0; return el('span', me ? T('구름이') : label(F), me ? 'me' : ''); }));
 };
@@ -243,23 +244,23 @@ const act = async a => {
   const id = runId, dead = () => id !== runId; sfx(a.w || 'pick'); busy = true; open = null; sel = 0; menu(); const spent = use; bp -= spent; use = 0; const y0 = ground - 104, x0 = Math.min(bx + 78, W - 34);
   let hit = 0, bad = false, word = '', told = null;  /* told: 대장이 이번에 할 말 */
   if (a.w) {
-    usedW.add(a.w); st.wear = a.w; const w = WEATHER[a.w]; burst(st.cx, st.cy, 18, [w.color, '#fff']);
-    if (F.needWeather) { hit = 1; found.add(w.name); word = T('날씨가 통했다!'); } else if (w.beats === F.attr) { hit = F.order ? 1 : 2; word = T('딱 맞는 날씨!'); if (F.order) { const o = F.order[stepNow()]; found.add(o.weak); told = o.line; } } else if (F.attr && WEATHER[F.attr].beats === a.w) { bad = true; word = T('밀렸다'); } else word = T('별 반응 없다');
+    const turn = F.order && F.order.some(o => o.w); st.wear = a.w; const w = WEATHER[a.w]; burst(st.cx, st.cy, 18, [w.color, '#fff']); if (!turn) usedW.add(a.w);
+    if (turn) { const o = F.order[stepNow()]; if (o.w === a.w) { hit = 1; found.add(o.weak); told = o.line; usedW.add(a.w); word = T('날씨가 통했다!'); } else { bad = spent < need(); told = F.notNow; word = T('아직 아니다'); } } else if (w.beats === F.attr) { hit = F.order ? 1 : 2; word = T('딱 맞는 날씨!'); if (F.order) { const o = F.order[stepNow()]; found.add(o.weak); told = o.line; } } else if (F.attr && WEATHER[F.attr].beats === a.w) { bad = true; word = T('밀렸다'); } else word = T('별 반응 없다');
     await say('', T('구름이가 {0} 날씨가 됐다.', w.name));
-  } else { await say('', spent ? T('{0}. 용기를 {1}만큼 냈다.', a.name, spent) : a.name + '.'); if (F.order && a.weak) { const n = stepNow(); if (a.step === n) { hit = 1; word = T('마음이 열린다!'); found.add(a.weak); told = a.line; } else if (a.step < n) { word = T('이미 열었다'); told = T('그건 아까 했잖아.'); } else { bad = !spent; word = T('아직 아니다'); told = a.early; } } else if (a.weak) { word = found.has(a.weak) ? T('통했다!') : T('약점 발견!'); found.add(a.weak); hit = 1; } else { bad = !(F.order && spent); word = T('안 통한다'); } }
+  } else { await say('', spent ? T('{0}. 용기를 {1}만큼 냈다.', a.name, spent) : a.name + '.'); if (F.order && a.weak) { const n = stepNow(); if (a.step === n) { hit = 1; word = T('마음이 열린다!'); found.add(a.weak); told = a.line; } else if (a.step < n) { word = T('이미 열었다'); told = T('그건 아까 했잖아.'); } else { bad = spent < need(); word = T('아직 아니다'); told = a.early; } } else if (a.weak) { word = found.has(a.weak) ? T('통했다!') : T('약점 발견!'); found.add(a.weak); hit = 1; } else { bad = !(F.order && spent >= need()); word = T('안 통한다'); } }
   await wait(320); if (dead()) return;
-  if (hit) { const rest = F.needWeather ? 4 - usedW.size : 0, next = shield - hit - (F.order ? 0 : spent); shield = Math.max(rest, Math.min(shield, next), 0); st.flash = 10; st.shake = 6; burst(bx, ground - 90, 16, ['#fff', '#a9e4f2', '#1c63ea']); }
+  if (hit) { shield = Math.max(0, shield - hit - (F.order ? 0 : spent)); if (F.rage && stepNow() === F.rage) { st.shake = 14; setTimeout(() => { if (!dead()) { pop(T('바다가 거칠어졌다'), W / 2, H * .28, 'big'); sfx('hit'); } }, 700); } st.flash = 10; st.shake = 6; burst(bx, ground - 90, 16, ['#fff', '#a9e4f2', '#1c63ea']); }
   sfx(hit ? (word === T('통했다!') ? 'hit' : 'weak') : bad ? 'miss' : 'back'); pop(word, x0, y0); draw();
   const line = told ? told : a.w ? F.weatherLine && F.weatherLine[a.w] : Array.isArray(a.line) ? a.line[Math.min(a.line.length - 1, said[a.name] = (said[a.name] ?? -1) + 1)] : a.line; line ? await say(label(F), line) : await say('', hit ? T('상대가 움찔했다.') : T('꿈쩍도 하지 않는다.'));
   if (hit && told) clue = told;
   await wait(hit && told ? 1100 : 700); if (dead()) return; if (shield <= 0) return win(id);
   turnNo++; draw();
-  if (bad) { F.shot ? await say(label(F), F.shot) : await say('', T('상대가 밀어냈다.')); if (dead()) return; sfx('shoot'); st.shots.push({ x: bx + 2, y: ground - 26 }); await wait(Math.min(900, (px - bx) / 7 * 34)); if (dead()) return; hp--; sfx('hurt'); st.hurt = 14; st.shake = 5; burst(st.cx, st.cy, 10, ['#fff', '#cfeef7']); pop(T('숨 -1'), st.cx, st.cy - 34); }
+  if (bad) { F.shot ? await say(label(F), F.shot) : await say('', T('상대가 밀어냈다.')); if (dead()) return; sfx('shoot'); st.shots.push({ x: bx + 2, y: ground - 26 }); await wait(Math.min(900, (px - bx) / 7 * 34)); if (dead()) return; const pain = F.rage && stepNow() >= F.rage ? 2 : 1; hp = Math.max(0, hp - pain); sfx('hurt'); st.hurt = 14; st.shake = 5; burst(st.cx, st.cy, 10, ['#fff', '#cfeef7']); pop(T('숨 -' + pain), st.cx, st.cy - 34); }
   else if (hit && told) ;   /* 귀띔을 다른 말로 덮지 않는다 */
   else F.still ? await say(label(F), F.still[rnd() * F.still.length | 0]) : await say('', T('상대가 가만히 바라본다.'));
   draw(); await wait(600); if (dead()) return;
   if (hp <= 0) { sfx('lose'); await say('', T('숨이 다해서 물러났다.')); await wait(700); if (dead()) return; $('hud').hidden = true; runId++; rest(); return showZone(); }
-  turnNo++; bp = Math.min(5, bp + 1); busy = false; draw(); menu(); if (clue) { if (!(hit && told)) say(label(F), clue); } else say('', F.needWeather && shield <= 4 - usedW.size ? T('남은 실드는 날씨로만 깎을 수 있다.') : T('무엇을 할까?'));
+  turnNo++; bp = Math.min(5, bp + 1); busy = false; draw(); menu(); if (clue) { if (!(hit && told)) say(label(F), clue); } else say('', T('무엇을 할까?'));
 };
 let feast = false;
 const win = async id => {
