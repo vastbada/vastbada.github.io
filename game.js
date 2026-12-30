@@ -54,7 +54,7 @@ const thunder = () => {
 };
 /* 축하 화면: 밤바다, 불꽃놀이, 만난 상대들의 행진 */
 const CROWN = ['#...#...#', '##.###.##', '#########', '#o##o##o#', '#########'];
-const crown = (x, y, k) => { for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) { const q = CROWN[r][c]; if (q === '.') continue; cx.fillStyle = q === 'o' ? '#ff6b7d' : r === 4 ? '#d99a1e' : '#ffd84d'; cx.fillRect(x + (c - 4.5) * k | 0, y + (r - 5) * k | 0, Math.ceil(k), Math.ceil(k)); } };
+const crown = (x, y, k) => { for (const edge of [1, 0]) for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) { const q = CROWN[r][c]; if (q === '.') continue; const a = Math.round(x + (c - 4) * k), b = Math.round(y + (r - 5) * k), s = Math.ceil(k); if (edge) { cx.fillStyle = '#3a3f7a'; cx.fillRect(a - s, b, s * 3, s); cx.fillRect(a, b - s, s, s * 3); } else { cx.fillStyle = q === 'o' ? '#ff6b7d' : r === 4 ? '#d99a1e' : '#ffd84d'; cx.fillRect(a, b, s, s); } } };   /* 파란 테두리를 먼저 깔고 왕관을 얹음 */
 const FIRE = [['#ffd84d', '#fff3bd'], ['#ff7d8e', '#ffd0d6'], ['#7ee0ff', '#e4faff'], ['#a98bff', '#e3d9ff'], ['#8df0a8', '#e2ffe9']];
 let rockets = [], embers = [], nextRocket = 0, night = null, line18 = null;
 const finY = () => Math.max(46, H * (innerWidth > 760 ? .155 : .17));
@@ -122,7 +122,7 @@ const frame = now => {
   if (st.hurt > 0) st.hurt--;
   const X = Math.round(st.cx) + (st.hurt ? 4 : 0), Y = Math.round(st.cy + Math.sin(t / 15) * 3), w = st.wear;
   if (!(st.hurt & 2)) { cx.drawImage(ART.cloud[w], X - 28 * big, Y - 16 * big, 56 * big, 32 * big);
-    if (st.scene === 'end' || (st.scene === 'map' && champ())) crown(X, Y - 13 * big, big);
+    if (st.scene === 'end' || (st.scene === 'map' && champ())) crown(X - 4 * big, Y - 9 * big, big)   /* 구름의 제일 큰 봉우리, 두 눈 사이 위에 씌움 */;
     if (w === 'snow') { cx.fillStyle = '#fff'; for (let i = 0; i < 6; i++) cx.fillRect(X - 18 + i * 7, Y + 17 + (t * .4 + i * 7) % 16 | 0, i % 2 + 1, i % 2 + 1); }
     if (w === 'rainbow') { const Q = ['#ffb3bd', '#fff0a8', '#bdeeb9', '#aee3f7', '#e0bdfb']; for (let i = 0; i < 5; i++) { const k = (t / 26 + i * 1.3) % 5; if (k < 1.6) { const a = X - 34 + i * 17, b = Y - 18 + (i % 2) * 34; cx.fillStyle = Q[i]; cx.fillRect(a - 1, b, 3, 1); cx.fillRect(a, b - 1, 1, 3); } } }
     if (w === 'bolt' && t % 70 < 22) { cx.fillStyle = '#ffe58a'; for (const [a, b, c, d] of [[0, 0, 5, 5], [-3, 5, 5, 4], [-1, 8, 6, 3], [0, 11, 3, 5], [-2, 15, 3, 3]]) cx.fillRect(X + a, Y + 15 + b, c, d); }
