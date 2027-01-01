@@ -4,7 +4,7 @@ const ME = {
   hello: "This is the sea where all my characters live.",
   list: [["X, CAVEDUCK", "@vast_bada"]],
   /* 첫 화면의 바다를 누르면 나오는 소개. 줄을 더 넣으면 그대로 늘어나요 */
-  about: [["AGE", "성인"], ["LIKE", "파란색, 바다, 하늘, 존대"], ["NG", "겹드림, 미자, 예의 X"], ["FUB", "블언블"],
+  about: [["AGE", "성인"], ["LIKE", "파란색, 바다, 하늘, 존대"], ["NG", "겹드림, 미자, 예의 X"], ["FUB", "블언블"], ["ETC", "선팔 구독, 상시 트정"],
     ["AI", "소비, 제작, 짤뽑"], ["TOOL", "NAI 4.5, NAI 5, PIXAI, CLAUDE, CHATGPT, GEMINI, SUNO"], ["AI CHAT", "주로 CAVEDUCK"], ["ONLY", "ARCH 신드롬", "soft"]],
   x: "https://x.com/vast_bada",
   caveduck: "https://caveduck.io/ko/share/user/vast_bada?_share_hash=",
