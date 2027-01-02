@@ -316,23 +316,27 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 #album{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44'%3E%3Cpath d='M0 22q15-14 30 0t30 0 30 0 30 0' fill='none' stroke='%231a36ff' stroke-opacity='.3' stroke-width='2.5'/%3E%3C/svg%3E") 0 0/120px 44px,var(--k)}
 #album .top p{max-width:34em}#aSample{display:inline-block;margin-top:14px;background:var(--b);padding:5px 14px;font-weight:800}
 .wall{display:flex;gap:30px;align-items:flex-start}.wall>div{flex:1 1 0;display:grid;gap:34px}
-/* 사진 한 장: 흰 테두리, 파란 테이프 */
-.print{position:relative;display:block;width:100%;background:#fff;color:var(--k);padding:12px 12px 0;transform:rotate(var(--r));box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .22s,box-shadow .22s;text-align:left}
-.print::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:84px;height:26px;margin-left:-42px;background:#5f74ff;opacity:.86;transform:rotate(calc(var(--r)*-2))}
-.print img{display:block;width:100%;height:auto;background:#dfe3f2}.print b{display:block;padding:9px 2px 12px;font:800 18px/1.4 var(--ser);letter-spacing:-.02em;overflow-wrap:anywhere}
-.print:hover,.print:focus-visible{transform:rotate(0) translateY(-6px);box-shadow:0 20px 36px rgba(0,0,0,.65);z-index:2}
-@media(max-width:760px){.wall{gap:14px}.wall>div{gap:22px}.print{padding:7px 7px 0}.print b{font-size:15px;padding:6px 2px 8px}.print::before{width:56px;height:18px;margin-left:-28px;top:-9px}}
-@media(prefers-reduced-motion:reduce){.print{transition:none}}
-.view{--k:#07080f;--b:#1a36ff;--w:#f4f6fc;border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden;background:rgba(7,8,15,.96);color:var(--w)}.view::backdrop{background:none}
+/* 친구 한 명이 한 묶음: 흰 테두리 사진, 파란 테이프, 여러 장이면 뒤에 종이가 겹쳐 보임 */
+.print{position:relative;display:block;width:100%;color:var(--k);transform:rotate(var(--r));transition:transform .22s;text-align:left}
+.print .paper{position:relative;display:block;background:#fff;padding:12px 12px 0;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.print .under{position:absolute;inset:0;background:#dfe4f8;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .22s}.print .u1{transform:rotate(3.4deg) translate(5px,3px)}.print .u2{transform:rotate(-3.2deg) translate(-4px,5px);background:#c3ccf2}
+.print .paper::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:84px;height:26px;margin-left:-42px;background:#5f74ff;opacity:.86;transform:rotate(calc(var(--r)*-2))}
+.print img{display:block;width:100%;height:auto;background:#dfe3f2}.cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 2px 12px}.cap b{font:800 18px/1.4 var(--ser);letter-spacing:-.02em;overflow-wrap:anywhere}.cap i{flex:none;font:800 15px/1.4 var(--ser);color:var(--b)}
+.print:hover,.print:focus-visible{transform:rotate(0) translateY(-6px);z-index:2}.print:hover .u1{transform:rotate(6deg) translate(12px,2px)}.print:hover .u2{transform:rotate(-5.6deg) translate(-11px,5px)}
+@media(max-width:760px){.wall{gap:18px}.wall>div{gap:26px}.print .paper{padding:7px 7px 0}.cap{padding:6px 2px 8px}.cap b{font-size:15px}.cap i{font-size:13px}.print .paper::before{width:56px;height:18px;margin-left:-28px;top:-9px}}
+@media(prefers-reduced-motion:reduce){.print,.print .under{transition:none}}
+.view{--k:#07080f;--b:#1a36ff;--w:#f4f6fc;border:0;padding:0;margin:0;width:100vw;max-width:none;height:100vh;height:100dvh;max-height:none;overflow:hidden;background:#07080f;color:var(--w)}.view::backdrop{background:none}
 .view,.view button{font:500 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:auto}
 .vbox{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:64px 84px 26px}
 .vbox img{width:100%;height:100%;object-fit:contain}
 .vcap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 20px;text-align:center}.vcap p{margin:0;overflow-wrap:anywhere}#vFrom{font-weight:800;font-size:24px}#vNote{color:#c9d0ee}#vX{color:#9dabff;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}#vX[href]:hover{color:#fff;text-decoration:underline}#vNum{position:absolute;left:24px;top:14px;font-weight:800}
-.view button{position:absolute;display:grid;place-items:center;width:54px;height:54px;background:var(--b);color:#fff}.view button:hover{background:#fff;color:var(--k)}.view button:focus-visible,.view a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.vall{height:100%;overflow:auto;padding:44px 56px 40px}.vall header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 18px;margin:0 0 26px}.vall h3{margin:0;font:800 46px/1.2 Pretendard,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}.vall header span{font-weight:800;color:#9dabff}.vall header a{color:#9dabff;font-weight:800;text-decoration:none}.vall header a[href]:hover{color:#fff}
+#wGrid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px}#wGrid button{--h:min(56vh,500px);display:block;width:calc(var(--h)*var(--a) + 20px);max-width:100%;background:#fff;color:var(--k);padding:10px;text-align:left;transition:transform .2s}#wGrid button:hover,#wGrid button:focus-visible{transform:translateY(-5px);outline:4px solid var(--b)}#wGrid:has(button:nth-child(4)) button{--h:min(36vh,420px)}#wGrid img{display:block;width:100%;height:auto}#wGrid span{display:block;padding:8px 2px 0;font-weight:700;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.view>button{position:absolute;display:grid;place-items:center;width:54px;height:54px;background:var(--b);color:#fff}.view>button:hover{background:#fff;color:var(--k)}.view>button:focus-visible,.view a:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 #vShut{right:0;top:0}#vPrev{left:14px;top:calc(50% - 50px)}#vNext{right:14px;top:calc(50% - 50px)}
-@media(max-width:760px){.vbox{padding:62px 12px 84px;gap:12px}#vPrev,#vNext{top:auto;bottom:16px}#vPrev{left:12px}#vNext{right:12px}}
+@media(max-width:760px){.vall{padding:66px 14px 40px}.vall h3{font-size:34px}.vall header{margin-bottom:18px}#wGrid{gap:12px}#wGrid button{width:calc(50% - 6px);padding:6px}#wGrid .wide{width:100%;order:1}#wGrid span{font-size:14px}.vbox{padding:62px 12px 84px;gap:12px}#vPrev,#vNext{top:auto;bottom:16px}#vPrev{left:12px}#vNext{right:12px}}
 </style>
-<section id="album"><div class="top"><div><h2>선물 받은 사진</h2><p>친구들이 바다에게 준 사진이에요. 누르면 크게 보여요.</p><span id="aSample" hidden>지금은 예시 사진이에요</span></div></div><div class="wall" id="aWall"></div></section>
+<section id="album"><div class="top"><div><h2>선물 받은 사진</h2><p>친구들이 바다에게 준 사진이에요. 누르면 그 친구가 준 걸 모두 볼 수 있어요.</p><span id="aSample" hidden>지금은 예시 사진이에요</span></div></div><div class="wall" id="aWall"></div></section>
 
 <style>
 #guest{background:radial-gradient(circle,#0f27c4 2.2px,transparent 2.6px) 0 0/14px 14px,var(--b);color:#fff}
@@ -407,18 +411,18 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 </style>
 <dialog class="card" id="card" aria-labelledby="cName"><span class="shut"><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></span><div><figure id="cPic"></figure><article><h3 id="cName"></h3><p id="cLine"></p><h4 lang="en">OC Prompt</h4><pre id="cPrompt" tabindex="0"></pre><div class="row"><button class="btn" id="copy">복사하기</button></div><div id="cFit" hidden><h4 lang="en">Outfit Prompt</h4><pre id="cFitText" tabindex="0"></pre><div class="row"><button class="btn" id="copyFit">옷 복사하기</button></div><div class="arts"></div></div><div id="cArt" hidden><h4>그림</h4><div class="arts"></div></div></article></div></dialog>
 
-<dialog class="view" id="view" aria-label="사진 크게 보기"><div class="vbox"><img id="vPic" alt=""><div class="vcap"><p id="vFrom"></p><p id="vNote"></p><a id="vX" target="_blank" rel="noopener"></a></div></div><span id="vNum"></span><button id="vPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button><button id="vNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button><button id="vShut" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></dialog>
+<dialog class="view" id="view" aria-label="사진 크게 보기"><div class="vall" id="vAll"><header><h3 id="wFrom"></h3><span id="wNum"></span><a id="wX" target="_blank" rel="noopener"></a></header><div id="wGrid"></div></div><div class="vbox" id="vOne" hidden><img id="vPic" alt=""><div class="vcap"><p id="vFrom"></p><p id="vNote"></p><a id="vX" target="_blank" rel="noopener"></a></div></div><span id="vNum"></span><button id="vPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button><button id="vNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button><button id="vShut" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></dialog>
 
-<script src="guard.js?v=0102113524"></script>
-<script src="lang.js?v=0102113524"></script>
-<script src="data.js?v=0102113524"></script>
-<script src="profile.js?v=0102113524"></script>
+<script src="guard.js?v=0102113836"></script>
+<script src="lang.js?v=0102113836"></script>
+<script src="data.js?v=0102113836"></script>
+<script src="profile.js?v=0102113836"></script>
 <script>LANG.data(WEATHER, ZONES, COMMON, CAST, ENDING, ABOUT, ME); LANG.page();</script>
-<script src="art.js?v=0102113524"></script>
-<script src="sound.js?v=0102113524"></script>
-<script src="game.js?v=0102113524"></script>
-<script src="album.js?v=0102113524"></script>
-<script src="guest.js?v=0102113524"></script>
-<script src="site.js?v=0102113524"></script>
+<script src="art.js?v=0102113836"></script>
+<script src="sound.js?v=0102113836"></script>
+<script src="game.js?v=0102113836"></script>
+<script src="album.js?v=0102113836"></script>
+<script src="guest.js?v=0102113836"></script>
+<script src="site.js?v=0102113836"></script>
 </body>
 </html>
