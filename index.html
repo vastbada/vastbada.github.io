@@ -379,17 +379,14 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 .stamps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:28px;align-items:start;max-width:1240px;margin:auto;padding:80px 44px 70px}
 .stamps h3{display:grid;grid-template-columns:max-content max-content;gap:0 .22em;font-size:clamp(38px,4vw,44px)}.stamps h3 span:nth-child(odd){text-align:right}
 .stamps figure{margin:0}.stamps img{display:block;width:100%;mix-blend-mode:multiply}
-.pair{display:grid;grid-template-columns:minmax(0,59fr) minmax(0,41fr);gap:34px;background:#000;color:#fff;border-top:10px solid var(--b);padding-right:max(44px,calc(50vw - 620px))}
-.pair>img{display:block;width:100%;height:100%;object-fit:cover;object-position:45% 0}
-.pair>div{padding:30px 0 32px;align-self:center}.pair h4{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 22px/1.3 var(--ser);letter-spacing:-.03em;margin:18px 0 8px}
-.pair pre{margin:0;font:500 14px/1.55 var(--san);white-space:pre-wrap;overflow-wrap:anywhere;background:#161a2e;padding:14px 16px;max-height:200px;overflow:auto;user-select:all}
+.pair{background:#000;border-top:10px solid var(--b)}.pair img{display:block;width:min(100%,1000px);height:auto;margin:auto}
 .self footer{display:flex;flex-wrap:wrap;gap:10px;background:var(--b);padding:26px 44px}.self footer .btn{background:var(--k)}.self footer .btn:hover{background:#fff;color:var(--k)!important}
 @media(max-width:900px){.self header{min-height:0;padding:0 20px 34px}.self header>b{position:relative;display:block;right:0;top:0;margin:84px 0 0;font-size:30vw;text-align:center}.self header>img{position:relative;display:block;width:150vw;right:auto;left:50%;translate:-72% 0;margin-top:-16vw}.self .say{width:auto;padding-top:26px;margin:0 -20px;padding-left:20px;padding-right:20px;border-top:10px solid var(--b)}.self h2{font-size:72px}.self .home{left:20px}
-.stamps{grid-template-columns:1fr 1fr;gap:10px;padding:54px 14px 44px}.stamps h3{grid-column:1/-1;padding:0 6px 12px;font-size:44px}.pair{grid-template-columns:1fr;gap:0;padding:0}.pair>div{padding:34px 20px 44px}.self footer{padding:22px 20px}}
+.stamps{grid-template-columns:1fr 1fr;gap:10px;padding:54px 14px 44px}.stamps h3{grid-column:1/-1;padding:0 6px 12px;font-size:44px}.self footer{padding:22px 20px}}
 </style>
 <dialog class="self" id="self" aria-labelledby="sName"><div class="stay"><button class="btn home" id="home">HOME으로</button></div><header><b aria-hidden="true">BADA</b><img src="hero_bada.webp" alt="검은 코트를 걸친 바다. 코트 안감이 바다가 되어 파도로 부서진다"><div class="say"><h2 id="sName" tabindex="-1" autofocus></h2><i aria-hidden="true">Vast Bada</i><dl id="sList"></dl></div></header>
 <section class="stamps"><h3 lang="en"><span>From</span> <span>Bada,</span> <span>To</span> <span>Bada</span></h3><figure><img src="stamp_m.jpg" alt="제복을 입고 오른쪽을 보는 바다(남) 우표" loading="lazy"></figure><figure><img src="stamp_f.jpg" alt="왕관을 쓰고 왼쪽을 보는 바다(여) 우표" loading="lazy"></figure></section>
-<section class="pair"><img src="both.jpg" alt="고양이 귀 낙서를 한 바다(여)와 강아지 귀 낙서를 한 바다(남)가 볼을 맞댄 그림" loading="lazy"><div><h3 lang="en">OC Prompt</h3><h4>바다(남)<button class="btn" data-copy="pM" aria-label="바다(남) 프롬프트 복사하기">복사하기</button></h4><pre id="pM" tabindex="0"></pre><h4>바다(여)<button class="btn" data-copy="pF" aria-label="바다(여) 프롬프트 복사하기">복사하기</button></h4><pre id="pF" tabindex="0"></pre></div></section>
+<section class="pair"><img src="both.jpg" alt="고양이 귀 낙서를 한 바다(여)와 강아지 귀 낙서를 한 바다(남)가 볼을 맞댄 그림" loading="lazy"></section>
 <footer><a class="btn" id="sX">Meet on X</a><a class="btn" id="sDuck">Meet on Caveduck</a></footer></dialog>
 
 <style>
@@ -415,16 +412,16 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 
 <dialog class="view" id="view" aria-label="사진 크게 보기"><div class="vall" id="vAll"><header><h3 id="wFrom"></h3><span id="wNum"></span><a id="wX" target="_blank" rel="noopener"></a></header><div id="wGrid"></div></div><div class="vbox" id="vOne" hidden><img id="vPic" alt=""><div class="vcap"><p id="vFrom"></p><p id="vNote"></p><a id="vX" target="_blank" rel="noopener"></a></div></div><span id="vNum"></span><button id="vPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button><button id="vNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button><button id="vShut" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></dialog>
 
-<script src="guard.js?v=0102135159"></script>
-<script src="lang.js?v=0102135159"></script>
-<script src="data.js?v=0102135159"></script>
-<script src="profile.js?v=0102135159"></script>
+<script src="guard.js?v=0102140112"></script>
+<script src="lang.js?v=0102140112"></script>
+<script src="data.js?v=0102140112"></script>
+<script src="profile.js?v=0102140112"></script>
 <script>LANG.data(WEATHER, ZONES, COMMON, CAST, ENDING, ABOUT, ME); LANG.page();</script>
-<script src="art.js?v=0102135159"></script>
-<script src="sound.js?v=0102135159"></script>
-<script src="game.js?v=0102135159"></script>
-<script src="album.js?v=0102135159"></script>
-<script src="guest.js?v=0102135159"></script>
-<script src="site.js?v=0102135159"></script>
+<script src="art.js?v=0102140112"></script>
+<script src="sound.js?v=0102140112"></script>
+<script src="game.js?v=0102140112"></script>
+<script src="album.js?v=0102140112"></script>
+<script src="guest.js?v=0102140112"></script>
+<script src="site.js?v=0102140112"></script>
 </body>
 </html>

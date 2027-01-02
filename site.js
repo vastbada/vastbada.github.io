@@ -40,7 +40,6 @@ $('more').onclick = self1;
 { const box = $('about'), pic = box.querySelector('.hero'), on = e => { if (e.target.closest('a, button, .id, .rest, .langs')) return false; const r = pic.getBoundingClientRect(); return e.clientX > r.left + r.width * .3 && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; };
   box.addEventListener('click', e => { if (on(e)) self1(); }); box.addEventListener('mousemove', e => { box.style.cursor = on(e) ? 'pointer' : ''; }); }
  $('home').onclick = () => { SFX.play('back'); $('self').close(); };
-$('pM').textContent = PROMPT.bada; $('pF').textContent = PROMPT.badaf; $('self').querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy($(b.dataset.copy), b); });
 $('close').onclick = () => $('card').close(); $('card').onclick = e => { if (e.target === $('card')) $('card').close(); };
 
 /* 게임 미리보기 */
