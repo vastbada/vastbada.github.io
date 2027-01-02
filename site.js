@@ -54,7 +54,7 @@ const links = [...site.querySelectorAll('.nav a')], secs = links.map(a => $(a.ha
 const go = h => {
   const n = Math.max(0, links.findIndex(a => a.isConnected && a.hash === h)), foot = site.querySelector('.foot');
   secs.forEach((s, i) => { s.hidden = i !== n; }); links.forEach((a, i) => { a.classList.toggle('on', i === n); i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-  foot.hidden = !['#characters', '#guest'].includes(links[n].hash); site.scrollTop = 0;
+  foot.hidden = !['#characters', '#album', '#guest'].includes(links[n].hash); site.scrollTop = 0;
 };
 links.concat([...site.querySelectorAll('.p1')]).forEach(a => a.onclick = e => { e.preventDefault(); SFX.play('move'); if (!$(a.hash.slice(1)).hidden) return void (site.scrollTop = 0); go(a.hash); site.classList.remove('rise'); site.classList.add('swapin'); try { history.pushState(null, '', a.hash === '#about' ? location.pathname + location.search : a.hash); } catch (x) {} });
 addEventListener('popstate', () => { if (!site.hidden) go(location.hash); });
