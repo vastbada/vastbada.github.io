@@ -6,7 +6,7 @@ const D = {
 "바다": ["Bada", "バダ"], "바다(남)": ["Bada (M)", "バダ(男)"], "바다(여)": ["Bada (F)", "バダ(女)"],
 "바다에 물이 차오르는 중": ["The sea is rising", "海が満ちています"], "화면을 누르면 바다가 열려요": ["Tap anywhere to open the sea", "画面を押すと海が開きます"], "불러오는 중": ["Loading", "読み込み中"],
 "바다 소개": ["About Bada", "バダの紹介"], "HOME으로": ["Back to HOME", "HOMEへ"], "닫기": ["Close", "閉じる"], "메뉴": ["Menu", "メニュー"], "음악": ["Music", "音楽"], "음악 크기": ["Music volume", "音楽の大きさ"], "음악 끄기": ["Turn music off", "音楽を消す"], "음악 켜기": ["Turn music on", "音楽をつける"],
-"캐릭터": ["Characters", "キャラクター"], "누르면 OC 프롬프트가 나와요.": ["Tap one to see the OC prompt.", "押すとOCプロンプトが出ます。"], "캐릭터 고르기": ["Filter characters", "キャラクターを選ぶ"],
+"캐릭터": ["Characters", "キャラクター"], "누르면 OC 프롬프트를 복사할 수 있어요.": ["Tap a character to copy their OC prompt.", "押すとOCプロンプトをコピーできます。"], "캐릭터 고르기": ["Filter characters", "キャラクターを選ぶ"],
 "전체": ["All", "全員"], "남": ["Male", "男"], "여": ["Female", "女"], "남캐": ["Male", "男キャラ"], "여캐": ["Female", "女キャラ"],
 "{0} 그림": ["{0} art", "{0}のイラスト"], "{0} 옷 그림": ["{0} outfit art", "{0}の衣装イラスト"], "아직 그림이 없는 캐릭터의 실루엣": ["Silhouette of a character with no art yet", "まだイラストのないキャラクターのシルエット"],
 "그림": ["Art", "イラスト"], "복사하기": ["Copy", "コピー"], "옷 복사하기": ["Copy outfit", "衣装をコピー"], "복사했어요": ["Copied!", "コピーしました"], "글을 길게 눌러 복사해 주세요": ["Press and hold the text to copy", "文字を長押ししてコピーしてください"],

@@ -22,13 +22,13 @@ const show = id => {
   $('cName').textContent = c.name; $('cLine').textContent = a.line; $('cPrompt').textContent = PROMPT[id];
   
   const hang = (box, list, t) => box.lastElementChild.replaceChildren(...(list || []).map(s => { const p = new Image(); p.src = s; p.alt = T(t, c.name); return p; })), f = OUTFIT[id];
-  $('cArt').hidden = !a.art; hang($('cArt'), a.art, '{0} 그림'); $('cFit').hidden = !f; $('cFitText').textContent = f ? f.text : ''; hang($('cFit'), f && f.art, '{0} 옷 그림');
+  $('cArt').hidden = !a.art; hang($('cArt'), a.art, '{0} 그림'); $('cFit').hidden = !f; $('cFitText').textContent = f ? f.text : ''; hang($('cFit'), f && f.art, '{0} 옷 그림'); $('copyFit').hidden = !f; $('cFit').hidden = !(f && f.art && f.art.length); $('cPrompt').className = $('cFitText').className = 'tuck'; $('copy').dataset.was = T('복사하기'); $('copyFit').dataset.was = T('옷 복사하기');
   $('copyFit').textContent = T('옷 복사하기');
   $('copy').textContent = T('복사하기'); $('card').showModal(); $('card').scrollTop = 0;
 };
 const copy = async (from, b) => {
   const was = b.dataset.was ||= b.textContent; let ok = true; try { await navigator.clipboard.writeText(from.textContent); } catch (e) { const r = document.createRange(); r.selectNodeContents(from); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } }
-  b.textContent = ok ? T('복사했어요') : T('글을 길게 눌러 복사해 주세요'); if (ok) SFX.play('weak'); clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; }, 2200);
+  b.textContent = ok ? T('복사했어요') : T('글을 길게 눌러 복사해 주세요'); if (ok) SFX.play('weak'); else { from.classList.remove('tuck'); from.removeAttribute('aria-hidden'); } clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = was; }, 2200);
 };
 $('copy').onclick = () => copy($('cPrompt'), $('copy')); $('copyFit').onclick = () => copy($('cFitText'), $('copyFit'));
 /* 바다 소개 */

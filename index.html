@@ -279,7 +279,7 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 @media(max-width:760px){#characters{--wh:290px;padding-top:calc(var(--wh) + 70px)!important}.walk div{animation-duration:45s}}
 @media(prefers-reduced-motion:reduce){.walk div{animation:none}}
 </style>
-<section id="characters"><div class="walk" aria-hidden="true"><div><img src="walk_cut.webp" alt=""><img src="walk_cut.webp" alt=""></div></div><div class="top"><div><h2>캐릭터</h2><p>누르면 OC 프롬프트가 나와요.</p></div><div class="pick" id="pick" role="group" aria-label="캐릭터 고르기"></div></div><div class="cast" id="cast"></div></section>
+<section id="characters"><div class="walk" aria-hidden="true"><div><img src="walk_cut.webp" alt=""><img src="walk_cut.webp" alt=""></div></div><div class="top"><div><h2>캐릭터</h2><p>누르면 OC 프롬프트를 복사할 수 있어요.</p></div><div class="pick" id="pick" role="group" aria-label="캐릭터 고르기"></div></div><div class="cast" id="cast"></div></section>
 
 <style>
 #prompts{background:var(--k);display:grid;align-content:center}
@@ -402,27 +402,29 @@ canvas{position:fixed;inset:0;image-rendering:pixelated}
 .card figure img.dot{image-rendering:pixelated;height:480px}.card figure img.port{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:none}
 .card article{padding:30px 32px}.card h3{padding-right:30px;letter-spacing:-.045em;font:800 54px/1.15 var(--ser);margin:0 0 8px}.card h4{font-weight:800;font-size:16px;margin:24px 0 8px;color:#9dabff}
 .card p{margin:0}.card pre{margin:0 0 16px;font:500 15px/1.65 var(--san);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;background:#161a2e;padding:14px 16px;max-height:230px;overflow:auto;user-select:all}
-.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.arts img{width:100%;display:block}.arts img:only-child{grid-column:1/-1}.arts:has(img:nth-child(2):last-child),.arts:has(img:nth-child(4):last-child){grid-template-columns:1fr 1fr}#cFit .arts{margin-top:16px}
+/* 프롬프트 글은 숨겨 두고 단추로만 복사. 복사가 막힌 브라우저에서만 글이 나타남 */
+.card pre.tuck{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap}.card pre:not(.tuck){margin-top:16px}
+.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.arts img{width:100%;display:block}.arts img:only-child{grid-column:1/-1}.arts:has(img:nth-child(2):last-child),.arts:has(img:nth-child(4):last-child){grid-template-columns:1fr 1fr}
 .row{display:flex;flex-wrap:wrap;gap:10px}.btn.sub{background:none;box-shadow:inset 0 0 0 2px #fff}.btn.sub:hover{background:#fff;color:var(--k)!important}
 .swap{position:absolute;left:0;top:0;z-index:1;display:flex}.swap button{background:var(--w);color:var(--k);font-weight:800!important;padding:8px 16px;min-height:44px}.swap .on{background:var(--b);color:#fff}
 @media(max-width:760px){.card>div{grid-template-columns:1fr}.card figure{min-height:0;height:300px}.card figure img{height:270px}.card figure img.dot{height:240px;}.card figure.none img{height:250px}.card article{padding:20px}.card h3{font-size:40px}}
 @media(min-width:761px){.card figure:has(.port){position:sticky;top:0;align-self:start;height:100%;max-height:calc(100vh - 40px)}}
 @media(max-width:760px){.cast .art.port img,.card figure img.port{height:100%}.card figure:has(.port){height:min(112vw,60vh)}}
 </style>
-<dialog class="card" id="card" aria-labelledby="cName"><span class="shut"><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></span><div><figure id="cPic"></figure><article><h3 id="cName"></h3><p id="cLine"></p><h4 lang="en">OC Prompt</h4><pre id="cPrompt" tabindex="0"></pre><div class="row"><button class="btn" id="copy">복사하기</button></div><div id="cFit" hidden><h4 lang="en">Outfit Prompt</h4><pre id="cFitText" tabindex="0"></pre><div class="row"><button class="btn" id="copyFit">옷 복사하기</button></div><div class="arts"></div></div><div id="cArt" hidden><h4>그림</h4><div class="arts"></div></div></article></div></dialog>
+<dialog class="card" id="card" aria-labelledby="cName"><span class="shut"><button id="close" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></span><div><figure id="cPic"></figure><article><h3 id="cName"></h3><p id="cLine"></p><h4 lang="en">OC Prompt</h4><div class="row"><button class="btn" id="copy">복사하기</button><button class="btn" id="copyFit">옷 복사하기</button></div><pre id="cPrompt" class="tuck" aria-hidden="true"></pre><pre id="cFitText" class="tuck" aria-hidden="true"></pre><div id="cFit" hidden><h4>옷</h4><div class="arts"></div></div><div id="cArt" hidden><h4>그림</h4><div class="arts"></div></div></article></div></dialog>
 
 <dialog class="view" id="view" aria-label="사진 크게 보기"><div class="vall" id="vAll"><header><h3 id="wFrom"></h3><span id="wNum"></span><a id="wX" target="_blank" rel="noopener"></a></header><div id="wGrid"></div></div><div class="vbox" id="vOne" hidden><img id="vPic" alt=""><div class="vcap"><p id="vFrom"></p><p id="vNote"></p><a id="vX" target="_blank" rel="noopener"></a></div></div><span id="vNum"></span><button id="vPrev" aria-label="이전 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M16 3 7 12l9 9"/></svg></button><button id="vNext" aria-label="다음 사진"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="m8 3 9 9-9 9"/></svg></button><button id="vShut" aria-label="닫기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M4 4 20 20M20 4 4 20"/></svg></button></dialog>
 
-<script src="guard.js?v=0102113836"></script>
-<script src="lang.js?v=0102113836"></script>
-<script src="data.js?v=0102113836"></script>
-<script src="profile.js?v=0102113836"></script>
+<script src="guard.js?v=0102135159"></script>
+<script src="lang.js?v=0102135159"></script>
+<script src="data.js?v=0102135159"></script>
+<script src="profile.js?v=0102135159"></script>
 <script>LANG.data(WEATHER, ZONES, COMMON, CAST, ENDING, ABOUT, ME); LANG.page();</script>
-<script src="art.js?v=0102113836"></script>
-<script src="sound.js?v=0102113836"></script>
-<script src="game.js?v=0102113836"></script>
-<script src="album.js?v=0102113836"></script>
-<script src="guest.js?v=0102113836"></script>
-<script src="site.js?v=0102113836"></script>
+<script src="art.js?v=0102135159"></script>
+<script src="sound.js?v=0102135159"></script>
+<script src="game.js?v=0102135159"></script>
+<script src="album.js?v=0102135159"></script>
+<script src="guest.js?v=0102135159"></script>
+<script src="site.js?v=0102135159"></script>
 </body>
 </html>
